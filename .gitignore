@@ -1,0 +1,69 @@
+# 本地环境与凭据
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+# Python 与工具缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+# 大型数据、模型和运行产物；保留目录占位
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+/models/**
+!/models/**/
+!/models/**/.gitkeep
+/cache/**
+!/cache/**/
+!/cache/**/.gitkeep
+/outputs/**
+!/outputs/**/
+!/outputs/**/.gitkeep
+/tmp/**
+# 实验目录保留配置和摘要，仅忽略大型产物
+/experiments/**/checkpoints/
+/experiments/**/tensorboard/
+/experiments/**/wandb/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+# 编辑器与操作系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 根级资产说明随源码共享；数据/模型/产物本体仍忽略
+!/cache/AGENTS.md
+!/cache/docs/
+!/cache/docs/*.md
+!/data/AGENTS.md
+!/data/docs/
+!/data/docs/*.md
+!/models/AGENTS.md
+!/models/docs/
+!/models/docs/*.md
+!/outputs/AGENTS.md
+!/outputs/docs/
+!/outputs/docs/*.md
+!/tmp/AGENTS.md
+!/tmp/docs/
+!/tmp/docs/*.md
+
+# 本地 Agent/云凭据/SSH 配置不进入版本管理
+.codex/
+.agents/
+.aws/
+.ssh/
+*.pem
+*.key
+id_rsa
+id_ed25519

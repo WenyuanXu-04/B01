@@ -1,0 +1,66 @@
+# scripts 目录说明
+
+提供当前可运行的检查、下载和最小模型实验入口。
+
+**实际交付状态：四个入口已有实现；环境检查和提交打包脚本为空。**
+
+## 先读什么
+
+- [根开发规范](../../AGENTS.md)；[统一进度与待办](../../docs/PROJECT_CONTEXT.md)。
+- [L1 需求、验收与追溯](L1-requirements.md)；[L2 架构与边界](L2-architecture.md)。
+- 本模块拥有需求：REQ-15, REQ-16。跨模块需求引用原编号，不重复声明。
+
+## 输入、输出与联动
+
+- 输入：命令行参数、原始数据路径、模型资产和已获准设备绑定。
+- 输出：检查报告、固定模型资产、图表和向量证据。
+
+| 对接目录 | 对方职责 |
+| --- | --- |
+| [src/b01/data](../../src/b01/data/docs/README.md) | 将发布包转换为保留精度、缺失与来源的统一内部对象，并做只读校验。 |
+| [src/b01/tools](../../src/b01/tools/docs/README.md) | 承担可追溯的确定性时间与几何计算，保留未确定边界和冲突。 |
+| [src/b01/representations](../../src/b01/representations/docs/README.md) | 探索将航迹事实转换为模型可用表示，保持原始数值权威性。 |
+| [configs](../../configs/docs/README.md) | 保存实验配置和官方模型文件身份清单。 |
+| [models](../../models/docs/README.md) | 管理开放权重和模型配套文件，区别于 src/b01/models 的适配代码。 |
+| [outputs](../../outputs/docs/README.md) | 保存检查报告、图表、向量及实际运行证据。 |
+| [tests](../../tests/docs/README.md) | 保存独立合成验收与回归测试，不读取官方答案造标签。 |
+
+## 子目录与文件逐项说明
+
+| 相对本目录的位置 | 用途与实际状态 |
+| --- | --- |
+| [inspect_data.py](../inspect_data.py) | 已实现：转入数据层检查 CLI，全量读题目和 CSV，输出质量报告与退出状态。 |
+| [check_spacetime.py](../check_spacetime.py) | 已实现：独立合成演示、真实时间与多边形形状兼容性检查；不解答区域题。 |
+| [download_embedding.py](../download_embedding.py) | 已实现：按清单从官方魔搭下载，分段大文件并验证摘要。 |
+| [smoke_embedding.py](../smoke_embedding.py) | 已实现：准备少量图表，或显式绑定单设备后离线编码；保存向量、显存和耗时。 |
+| [check_environment.py](../check_environment.py) | 空占位：当前没有通用环境检查命令。 |
+| [package_submission.py](../package_submission.py) | 空占位：当前不能生成合规交付包。 |
+| `docs/` | 本说明及 L1/L2；文档容器不继续创建 docs/docs。 |
+| `AGENTS.md` | 修改本目录前的阅读入口与变更规则。 |
+
+## 现有代码入口索引
+
+以下是源码导航，名称存在不表示已经接入正式任务管线。
+
+| 位置 / 名称 | 作用 |
+| --- | --- |
+| [check_spacetime.py](../check_spacetime.py) / `synthetic_demo` | Show explicit uncertainty using handmade observations, not official inputs. |
+| [check_spacetime.py](../check_spacetime.py) / `check_release` | Check all embedded times and polygon representations, not task answers. |
+| [check_spacetime.py](../check_spacetime.py) / `main` | Write a synthetic demonstration and optional release-compatibility report. |
+| [download_embedding.py](../download_embedding.py) / `digest` | 执行该文件职责；细节见源码。 |
+| [download_embedding.py](../download_embedding.py) / `main` | 执行该文件职责；细节见源码。 |
+| [smoke_embedding.py](../smoke_embedding.py) / `write_json` | 执行该文件职责；细节见源码。 |
+| [smoke_embedding.py](../smoke_embedding.py) / `prepare` | Select CSV tracks in source order, without consulting questions. |
+| [smoke_embedding.py](../smoke_embedding.py) / `FailOnVisionError` | Prevent the official helper substituting NULL after image errors. |
+| [smoke_embedding.py](../smoke_embedding.py) / `infer` | 执行该文件职责；细节见源码。 |
+| [smoke_embedding.py](../smoke_embedding.py) / `main` | 执行该文件职责；细节见源码。 |
+
+## 如何运行或验收
+
+从工程根目录按 [根 README 的快速上手](../../README.md) 执行。已实现的命令和输入/输出以对应入口说明为准；本目录为空或只管理资产时没有独立启动命令。
+
+不要对占位文件执行后仅凭退出码认定功能成功。运行证据和限制见本模块 L1；官方赛题答案、训练结果、容器和完整任务链尚未因本说明而实现。
+
+## 维护
+
+职责、输入输出、子目录、代码入口或运行方式变化时，同轮更新本说明、受影响 L1/L2、父目录导航和 PROJECT_CONTEXT。新建运行产物目录按身份/用途命名，不为每个缓存或 run 递归建文档。

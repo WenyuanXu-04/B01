@@ -1,0 +1,2 @@
+# The current data layer only uses the Python 3.12 standard library.
+# Model dependencies will be pinned after model and license verification.

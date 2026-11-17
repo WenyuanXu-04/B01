@@ -1,0 +1,10 @@
+# Optional experiment environment; keep the standard-library data layer independent.
+# Install the matched CUDA wheels first (Linux/Python 3.12):
+# python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+# Then: python -m pip install -r requirements-embedding.txt
+# GPU smoke-tested on RTX 6000D / Python 3.12; see docs/embedding_smoke.md.
+torch==2.8.0
+torchvision==0.23.0
+transformers==4.57.3
+qwen-vl-utils==0.0.14
+Pillow==12.2.0

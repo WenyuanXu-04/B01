@@ -1,0 +1,63 @@
+# Root paths are relative to the project sync source.
+/.git/
+/.venv/
+/venv/
+/.env
+/.env.*
+/.aws/
+/.ssh/
+/.codex/
+/.agents/
+/.vscode/
+/.idea/
+# Share one level of Markdown guides, never bulk data assets.
++ /data/
++ /data/AGENTS.md
++ /data/docs/
++ /data/docs/*.md
+- /data/***
+# Share one level of Markdown guides, never bulk models assets.
++ /models/
++ /models/AGENTS.md
++ /models/docs/
++ /models/docs/*.md
+- /models/***
+# Share one level of Markdown guides, never bulk cache assets.
++ /cache/
++ /cache/AGENTS.md
++ /cache/docs/
++ /cache/docs/*.md
+- /cache/***
+# Share one level of Markdown guides, never bulk outputs assets.
++ /outputs/
++ /outputs/AGENTS.md
++ /outputs/docs/
++ /outputs/docs/*.md
+- /outputs/***
+# Share one level of Markdown guides, never bulk tmp assets.
++ /tmp/
++ /tmp/AGENTS.md
++ /tmp/docs/
++ /tmp/docs/*.md
+- /tmp/***
+# Share one level of Markdown guides, never bulk experiments assets.
++ /experiments/
++ /experiments/AGENTS.md
++ /experiments/docs/
++ /experiments/docs/*.md
+- /experiments/***
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyc
+*.pyo
+*.egg-info/
+/build/
+/dist/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.pem
+*.key
