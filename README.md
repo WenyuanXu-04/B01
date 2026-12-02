@@ -6,6 +6,8 @@
 
 第一次接手建议按顺序阅读本页 → [开发规范](AGENTS.md) → [当前进度与待办](docs/PROJECT_CONTEXT.md) → [模块文档总索引](docs/README.md)。只想复现今晚工作，可直接看下方“快速上手”。
 
+CPU 阶段实验见 [P0 格式与数据取证](docs/p0_findings.md) 和 [P1 插值、事件与留出结果](docs/p1_findings.md)。
+
 ## 1. 我们究竟要做什么
 
 | 比赛任务 | 输入 | 预期正式输出 | 工程当前状态 |
