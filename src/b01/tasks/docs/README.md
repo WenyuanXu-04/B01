@@ -2,7 +2,7 @@
 
 规划三个正式赛题的求解流程。
 
-**实际交付状态：代码为空占位；下列需求与架构为 DRAFT，不能宣称已实现。**
+**实际交付状态：任务二预计算向量入口已通过合成端到端测试。真实模型编码、区域约束、任务一和任务三待接入。**
 
 ## 先读什么
 
@@ -30,7 +30,7 @@
 | 相对本目录的位置 | 用途与实际状态 |
 | --- | --- |
 | [task1.py](../task1.py) | 空占位：分段运动/区域关系单选问答。 |
-| [task2.py](../task2.py) | 空占位：查询驱动的航迹检索。 |
+| [task2.py](../task2.py) | 核验发布包与预计算向量身份，逐题排序并写出任务二实验结果及摘要。 |
 | [task3.py](../task3.py) | 空占位：航迹与候选文本的联合研判。 |
 | [__init__.py](../__init__.py) | 包标记。 |
 | `docs/` | 本说明及 L1/L2；文档容器不继续创建 docs/docs。 |
@@ -38,9 +38,15 @@
 
 ## 如何运行或验收
 
-从工程根目录按 [根 README 的快速上手](../../../../README.md) 执行。已实现的命令和输入/输出以对应入口说明为准；本目录为空或只管理资产时没有独立启动命令。
+在工程根目录运行 `python -m unittest tests.test_task2 -v` 可复现合成测试。安装项目或把 `src` 加入 `PYTHONPATH` 后，命令入口如下。
 
-不要对占位文件执行后仅凭退出码认定功能成功。运行证据和限制见本模块 L1；官方赛题答案、训练结果、容器和完整任务链尚未因本说明而实现。
+```text
+python -m b01.tasks.task2 --stage-root PATH_TO_STAGE --stage stage1 --vectors PATH_TO_BUNDLE --output-dir outputs/task2_local
+```
+
+向量包使用 UTF-8 JSON。顶层包含 `schema_version`（整数 1）、`identity`、`tracks` 和 `queries`。身份包含 `stage`、`dataset_version`（数据检查输出的版本）、`model_id`、`model_revision`、`representation_id`、`vector_dimension`。两个向量对象分别用航迹编号和题目编号映射到数值数组。入口要求完整覆盖同批次航迹库和任务二题目。
+
+包含区域的输入默认报错。仅在运行无区域约束的对照实验时加 `--ignore-regions`，运行摘要会记录忽略数量。输出目录必须是原始包外的新目录，生成一份任务二 JSONL 和带 SHA-256 的旁路清单。初赛提交仍需任务一结果。
 
 ## 维护
 

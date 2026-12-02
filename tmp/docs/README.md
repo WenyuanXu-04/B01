@@ -30,7 +30,7 @@
 | `embedding_deploy` | 模型最小运行的传输包和离线小包。 |
 | `pdfs` | 赛题 PDF 的中间渲染图，用于视觉核对。 |
 | `documentation_audit` | 本轮文档生成与链接/覆盖/源文件不变检查材料。 |
-| [ssh_known_hosts](../ssh_known_hosts) | 本轮工具连接的主机公钥记录；不是私钥，不应把账户凭据写进来。 |
+| `tmp/ssh_known_hosts`（本地忽略产物，存在时） | 工具连接的主机公钥记录；不是私钥，不应把账户凭据写进来。 |
 | `docs/` | 本说明及 L1/L2；文档容器不继续创建 docs/docs。 |
 | `AGENTS.md` | 修改本目录前的阅读入口与变更规则。 |
 

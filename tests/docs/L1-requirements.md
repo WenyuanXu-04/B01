@@ -4,7 +4,7 @@
 
 职责：保存独立合成验收与回归测试，不读取官方答案造标签。
 
-当前交付：数据契约与时空测试已实现；指标和提交测试为空。
+当前交付：数据契约、时空、本地指标和提交边界均有独立合成测试；模型语义效果与官方隐藏评测未覆盖。
 
 需求状态与实现状态分别记录。ACTIVE 不等于已实现；DRAFT 为待确认方向。官方事实以根规则核对表和任务书为准。
 
@@ -23,7 +23,7 @@
 - 需求状态：ACTIVE。
 - 功能：验收范围必须与实际测试一致。
 - 原因：避免空测试文件被统计成已验证业务。
-- 验收条件：未实现的评分/提交测试标明为空；运行证据与任务得分区分。
+- 验收条件：评分/提交测试使用独立合成真值并明确本地口径；运行证据与任务得分区分；未覆盖的模型语义、官方口径和端到端链路继续标明未验证。
 - 错误语义：无断言或未执行不得记通过。
 - 对外状态：已覆盖/部分覆盖/待补。
 - 验收测试定义 TC-20：正常场景检查上述验收条件；异常场景检查上述错误语义。可执行测试覆盖与实际执行范围见下表，不因存在测试定义就认定通过。
@@ -33,7 +33,7 @@
 | 需求 | 状态 | 实现定位与交付 | 验收标识 / 可执行测试 | 已有证据与验证范围 |
 | --- | --- | --- | --- | --- |
 | REQ-19 | ACTIVE | [tests/test_data_contract.py](../test_data_contract.py)、[tests/test_geometry.py](../test_geometry.py) | TC-19；[tests/test_data_contract.py](../test_data_contract.py)、[tests/test_geometry.py](../test_geometry.py) | 本机与服务器既有测试通过，数量和范围见 PROJECT_CONTEXT |
-| REQ-20 | ACTIVE | [tests/test_metrics.py](../test_metrics.py)（占位，待实现）、[tests/test_submission.py](../test_submission.py)（占位，待实现） | TC-20；待编写独立可执行测试；已有运行证据不等于完整单测 | 评分和提交测试待编写；本条为验收覆盖约束，不代表已实现评分 |
+| REQ-20 | ACTIVE | [tests/test_metrics.py](../test_metrics.py)、[tests/test_submission.py](../test_submission.py) | TC-20；两文件独立合成测试 | 本地指标定义与提交边界已覆盖；不代表官方指标逐项一致、模型有效或端到端系统通过 |
 
 ## 迁移与维护边界
 

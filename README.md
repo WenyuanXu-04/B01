@@ -2,7 +2,7 @@
 
 这是网信杯 B01 比赛的工程：让模型结合航空器的时间、经纬度、高度、速度等航迹观测与自然语言，回答运动/区域问题、检索符合描述的航迹，并在后续联合相关文本给出研判及依据。
 
-**当前跑通的是“读懂数据格式 → 精确事实检查 → 少量航迹图表 → 模型向量编码”的工程底座。完整的“读题 → 解题 → submission.jsonl”链路尚未实现。** `run.sh`、Dockerfile 和统一任务入口仍是占位，不能把空文件运行退出当作比赛系统验收。
+**当前跑通的是“读懂数据格式 → 精确事实检查 → 少量航迹图表 → 模型向量冒烟”，并新增了本地指标、提交校验/写入和合成向量检索核心。完整的“批量编码真实输入 → 语义解题 → submission.jsonl”链路尚未实现。** `run.sh`、Dockerfile 和统一任务入口仍是占位，不能把局部测试通过当作比赛系统验收。
 
 第一次接手建议按顺序阅读本页 → [开发规范](AGENTS.md) → [当前进度与待办](docs/PROJECT_CONTEXT.md) → [模块文档总索引](docs/README.md)。只想复现今晚工作，可直接看下方“快速上手”。
 
@@ -11,7 +11,7 @@
 | 比赛任务 | 输入 | 预期正式输出 | 工程当前状态 |
 | --- | --- | --- | --- |
 | 任务一：单模态航迹理解 | 单条航迹、含问题/选项的文本指令、必要区域 | 正确选项 | 输入读取与精确工具已实现；模型答题未实现 |
-| 任务二：航迹与文本对齐检索 | 自然语言查询、可选区域、top_k、独立 CSV 航迹库 | 按相关性排序的航迹对象数组 | 库读取与少量向量编码已验证；正式索引/排序未实现 |
+| 任务二：航迹与文本对齐检索 | 自然语言查询、可选区域、top_k、独立 CSV 航迹库 | 按相关性排序的航迹对象数组 | 排序与缓存已用合成向量验证；真实库批量编码、性能及语义效果未验证 |
 | 任务三：联合研判 | 航迹、候选文本和指令 | 相关文本编号、研判结论与依据 | 仅保留架构位置，尚未实现 |
 
 正式提交为 UTF-8 的 `submission.jsonl`，每行有“样本编号”和“结果”，各任务的结果类型不同。以上来自 [官方任务书](docs/competition/B01多模态数据语义理解-赛题任务详情.pdf)第 3、10、15–26 页；具体字段、发布包差异和待澄清条款见 [规则核对表](docs/rules_checklist.md)。初赛仅任务一、二计分，任务三用于后续阶段，不能按自己的想象补齐规则。
@@ -24,7 +24,9 @@
 | --- | --- | --- |
 | 数据检查 | 只读解析两批 JSONL/CSV，保留数值精度、缺失、原行号、重复/冲突和批次身份 | 没有清洗出训练标签，也没有求解题目 |
 | 精确时空工具 | UTC/相对时间、开闭窗、简单平面多边形、边界/同刻冲突事实 | 没有连续进入/离开或停留模型，也没有语义分类器 |
-| 合成测试 | 数据与时空共 50 项，在本机及服务器通过 | 指标/提交测试仍为空，不代表整场比赛已验收 |
+| 合成测试 | 数据、时空、本地指标、提交、检索和任务二入口共 97 项，本机通过；此前 90 项也在服务器通过 | 本周新增缓存测试只在本机验证 |
+| 本地评测/提交 | Accuracy、可配置 Recall@k/nDCG@k、三任务公开 schema 校验、UTF-8 原子写入及身份 manifest | 官方未公布的检索指标细节仍待确认；没有合法真值时不产生分数 |
+| 检索核心 | 绑定数据/模型/表示身份的余弦索引、候选约束、确定性 Top-K 和任务二结果数组，支持批次级向量缓存恢复 | 真实向量、全量性能和官方得分待验证 |
 | 模型准备 | 核验官方 Qwen3-VL-Embedding-2B，固定文件版本/摘要，在独立环境下载校验 | 它仍是候选，未确定最终架构或训练方案 |
 | 最小 GPU 编码 | 3 张图与 2 条通用文本生成 5×2048 向量；显存分配峰值约 4.06GiB | 只验证运行与成本，未验证航迹语义效果或官方检索指标；不是 24GB MIG 实测 |
 
@@ -74,10 +76,10 @@ flowchart LR
 | [tools](src/b01/tools/docs/README.md) | 精确观测/显式策略 → 时间与区域事实 → 检查入口、未来任务 | temporal/geometry 已实现；kinematics 空 |
 | [representations](src/b01/representations/docs/README.md) | 航迹 → 图表或未来数值表示 → 模型 | 图表实验已实现；numeric 空 |
 | [models](src/b01/models/docs/README.md) | 核验权重/表示/配置 → 统一模型结果 → 任务/检索 | 统一接口、工厂、客户端、adapters 均预留 |
-| [retrieval](src/b01/retrieval/docs/README.md) | 航迹/查询表示与事实 → 候选排序 → 任务二 | index/ranking 空 |
-| [tasks](src/b01/tasks/docs/README.md) | 题目/事实/模型 → 各任务结果 → 提交/展示 | 三任务均空 |
-| [submission](src/b01/submission/docs/README.md) | 任务结果 → 格式与约束校验/写入 → 正式提交文件 | validator/writer 空 |
-| [evaluation](src/b01/evaluation/docs/README.md) | 预测+合法真值 → 官方口径指标 → 实验比较 | metrics/runner 空 |
+| [retrieval](src/b01/retrieval/docs/README.md) | 航迹/查询表示与事实 → 候选排序 → 任务二 | 向量缓存、余弦索引及排序已实现；真实模型接入及语义实验待做 |
+| [tasks](src/b01/tasks/docs/README.md) | 题目/事实/模型 → 各任务结果 → 提交/展示 | 任务二已用预计算合成向量跑通 CLI；真实编码与区域约束待接入，任务一/三仍占位 |
+| [submission](src/b01/submission/docs/README.md) | 任务结果 → 格式与约束校验/写入 → 正式提交文件 | validator/writer 已实现；任务求解与统一 CLI 未接入 |
+| [evaluation](src/b01/evaluation/docs/README.md) | 预测+合法真值 → 显式口径指标 → 实验比较 | metrics 已实现；runner 与官方未明确口径待补 |
 | [training](src/b01/training/docs/README.md) | 合法训练集/模型/配置 → 适配权重 → 后续推理 | datasets/trainer 空 |
 | [agent](src/b01/agent/docs/README.md) | 用户请求/模型/工具 → 编排 → 任务与演示 | MCP/编排均空 |
 
@@ -91,9 +93,9 @@ flowchart LR
 | `data/` | `raw/stage1`、`raw/stage2` 原始包；processed/splits 预留，供数据层读取 | [README / L1 / L2](data/docs/README.md) |
 | `src/` | 唯一业务源码树；每个独立子模块有细化文档 | [源码总览](src/docs/README.md) |
 | `scripts/` | 检查、固定模型下载、最小编码；环境检查/打包脚本仍空 | [逐脚本说明](scripts/docs/README.md) |
-| `tests/` | 独立合成测试；metrics/submission 文件空 | [测试范围与验收](tests/docs/README.md) |
+| `tests/` | 独立合成测试；覆盖数据、时空、本地指标、提交和检索核心 | [测试范围与验收](tests/docs/README.md) |
 | `models/` | 权重资产占位，区别于 src/b01/models 适配代码；实际权重在服务器 | [模型资产说明](models/docs/README.md) |
-| `cache/` | 可再生成缓存占位，不能存唯一结果 | [缓存说明](cache/docs/README.md) |
+| `cache/` | 可再生成的派生缓存，如任务二向量库 | [缓存说明](cache/docs/README.md) |
 | `outputs/` | 检查报告、图像、向量、日志和回收证据 | [产物说明](outputs/docs/README.md) |
 | `experiments/` | 未来实验方案与证据索引；不另建项目待办 | [实验说明](experiments/docs/README.md) |
 | `demo/` | 演示预留，未来复用任务层 | [演示说明](demo/docs/README.md) |
@@ -127,7 +129,7 @@ flowchart LR
 | 已核验模型 | 本地不要求下载 | `/data/cj/b01/models/Qwen3-VL-Embedding-2B/9f2f7e7` |
 | 大型运行产物 | `outputs/` | `/data/cj/b01/outputs/` |
 
-协作者必须单独取得原始发布包与服务器访问权限。源码快照/Git 不携带 raw 数据、权重或既有完整运行证据。当前本地根目录尚未初始化 Git 仓库，本页不假设存在可用远程仓库；配置协作仓库是后续独立事项。
+协作者必须单独取得原始发布包与服务器访问权限。源码快照/Git 不携带 raw 数据、权重或既有完整运行证据。当前公开协作仓库已存在；原始资产、服务器工作副本和本地忽略证据仍须按摘要独立核验，不能用“服务器有文件”替代版本管理。
 
 ### 5.2 Windows 本地验证（PowerShell）
 
@@ -144,11 +146,13 @@ python -m venv .venv
 
 | 步骤 | 输入 | 输出和预期效果 |
 | --- | --- | --- |
-| 合成测试 | 测试自行创建的独立样本，不需官方数据/GPU | 当前应报告 50 tests、OK；空 metrics/submission 不构成测试 |
+| 合成测试 | 测试自行创建的独立样本，不需官方数据/GPU | 当前应报告 97 tests、OK；覆盖范围见测试目录 |
 | 输入检查 | 两批真实原始数据 | `data.json`；stage1 为 150题/2000轨迹，stage2 为 300题/15000轨迹；有质量警告但无结构错误时退出 0，不生成答案 |
 | 时空演示 | 内置独立合成观测 | `spacetime.json`；展示精确时间及边界/冲突的未知状态，不求解官方题目 |
 
 若需要真实输入的时空兼容性检查，在第二个脚本添加 `--data-root data/raw --stage stage1 --stage stage2`，并指定另一输出文件。
+
+[任务二离线向量入口](src/b01/tasks/docs/README.md) 可使用同批次的预计算向量输出任务二 JSONL。该入口以合成数据完成验收，真实向量和区域约束尚待接入。
 
 本机准备图表只需 Pillow，不需本机安装 Torch 或 CUDA：
 

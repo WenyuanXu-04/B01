@@ -2,7 +2,7 @@
 
 保存独立合成验收与回归测试，不读取官方答案造标签。
 
-**实际交付状态：数据契约与时空测试已实现；指标和提交测试为空。**
+**实际交付状态：数据契约、时空、本地指标和提交边界均有独立合成测试；正式任务语义效果与官方隐藏评测仍未覆盖。**
 
 ## 先读什么
 
@@ -28,8 +28,11 @@
 | --- | --- |
 | [test_data_contract.py](../test_data_contract.py) | 已实现：精度、版本/来源、别名、缺失/重复/冲突、非法输入和输出保护等数据契约测试。 |
 | [test_geometry.py](../test_geometry.py) | 已实现：精确时间窗、UTC、小数精度、简单多边形、边界及冲突观测事实测试。 |
-| [test_metrics.py](../test_metrics.py) | 空占位：没有 Accuracy/Recall/nDCG 实现验收。 |
-| [test_submission.py](../test_submission.py) | 空占位：没有正式提交生成/校验测试。 |
+| [test_metrics.py](../test_metrics.py) | 已实现：可手算 Accuracy/Recall/nDCG、非法输入及口径元数据测试。 |
+| [test_submission.py](../test_submission.py) | 已实现：三类结果结构、完整覆盖、原子写入、身份 manifest 与失败不落盘测试。 |
+| [test_retrieval.py](../test_retrieval.py) | 已实现：索引身份、余弦 Top-K、并列顺序、候选约束、非法向量及官方数组投影测试。 |
+| [test_embedding_cache.py](../test_embedding_cache.py) | 已实现：向量缓存中断恢复、批次原子性、版本隔离和同键竞写测试。 |
+| [test_task2.py](../test_task2.py) | 已实现：合成发布包的任务二 CLI、逐题 Top-K、向量覆盖、区域模式和数据隔离。 |
 | `fixtures` | 预留静态合成样本；现有测试主要在临时目录自建数据。 |
 | `docs/` | 本说明及 L1/L2；文档容器不继续创建 docs/docs。 |
 | `AGENTS.md` | 修改本目录前的阅读入口与变更规则。 |
@@ -46,6 +49,9 @@
 | [test_geometry.py](../test_geometry.py) / `trajectory` | Create an isolated synthetic track with a UTC start. |
 | [test_geometry.py](../test_geometry.py) / `TemporalTests` | Check precision and explicit time semantics independent of local timezone. |
 | [test_geometry.py](../test_geometry.py) / `GeometryTests` | Use analytical polygons, edge cases and metamorphic invariants. |
+| [test_metrics.py](../test_metrics.py) / `MetricTests` | Verify local metric definitions with independent synthetic labels and explicit ambiguity policies. |
+| [test_submission.py](../test_submission.py) / `SubmissionTests` | Verify official field shapes and atomic local artifacts without creating competition answers. |
+| [test_retrieval.py](../test_retrieval.py) / `RetrievalTests` | Verify deterministic cosine ranking and traceability with fictional vectors and IDs. |
 
 ## 如何运行或验收
 
