@@ -35,6 +35,7 @@
 | [p1_audit.py](../p1_audit.py) | P1 CPU 断言、事件及持续检索诊断。先冻结 50/50/100 分层和容差，再独立评估两个任务。 |
 | [p2_audit.py](../p2_audit.py) | P2 为每题输出阶段时间轴、三类核验及未知原因分布。 |
 | [p2_recall.py](../p2_recall.py) | P2 导出五条零命中查询的区域候选，结合逐轨人工复核统计阶段漏检和持续漏检。 |
+| [p3_live_audit.py](../p3_live_audit.py) | 固定分层的 30 题真实端点联调，保存摘要、逐题用量、时延和 P2 一致率。 |
 | [download_embedding.py](../download_embedding.py) | 已实现：按清单从官方魔搭下载，分段大文件并验证摘要。 |
 | [smoke_embedding.py](../smoke_embedding.py) | 已实现：准备少量图表，或显式绑定单设备后离线编码；保存向量、显存和耗时。 |
 | [check_environment.py](../check_environment.py) | 空占位：当前没有通用环境检查命令。 |
@@ -97,6 +98,18 @@ $p2Output = 'outputs/p2_replay'
 ```
 
 [P2 报告](../../docs/p2_findings.md) 记录三类阶段核验、无事实选项构成和召回复核。
+
+配置获准的模型端点后，可用冻结的 P2 产物复现 P3 的 30 题分层审计。入口固定抽样种子、并发 4 和单次尝试，输出逐题结果、统计与实际提示内容。
+
+```powershell
+python -B scripts/p3_live_audit.py --input-dir $release --p2-output $p2Output --output-dir outputs/p3_live_replay
+```
+
+使用原 P3 的逐题结果可复现 P4 同批对照。P4 保持并发 4，每题最多两次尝试。审计报告首发、终态格式、所选项中已核验的矛盾条数及含重试的实际用量。
+
+```powershell
+python -B scripts/p3_live_audit.py --input-dir $release --p2-output $p2Output --assertion-digest --reference-results outputs/p3_live_20261202_v2/results.json --output-dir outputs/p4_live_replay
+```
 
 不要对占位文件执行后仅凭退出码认定功能成功。运行证据和限制见本模块 L1；官方赛题答案、训练结果、容器和完整任务链尚未因本说明而实现。
 

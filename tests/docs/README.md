@@ -35,6 +35,7 @@
 | [test_task2.py](../test_task2.py) | 已实现：合成发布包的任务二 CLI、逐题 Top-K、向量覆盖、区域模式和数据隔离。 |
 | [test_p1_facts.py](../test_p1_facts.py) | 独立合成的插值、断言、持续约束及事件正反例，覆盖缺测、边界和各运动阶段。 |
 | [test_p2_timeline.py](../test_p2_timeline.py) | 阶段窗、锚点、顺序、原因码及连续事件补充检测的正反例。 |
+| [test_p3_task1.py](../test_p3_task1.py) | 本地聊天协议、状态与超时、严格 JSON、并发上限、摘要顺序隔离和失败后断点续跑。 |
 | `fixtures` | 预留静态合成样本；现有测试主要在临时目录自建数据。 |
 | `docs/` | 本说明及 L1/L2；文档容器不继续创建 docs/docs。 |
 | `AGENTS.md` | 修改本目录前的阅读入口与变更规则。 |

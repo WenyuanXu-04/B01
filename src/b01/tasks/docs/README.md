@@ -2,13 +2,13 @@
 
 规划三个正式赛题的求解流程。
 
-**实际交付状态：任务二预计算向量入口已通过合成端到端测试。真实模型编码、区域约束、任务一和任务三待接入。**
+**当前交付：任务一的纯函数摘要、假模型全量续跑和真实端点 30 题格式已验证。任务二预计算向量入口通过合成测试，任务三待实现。**
 
 ## 先读什么
 
 - [根开发规范](../../../../AGENTS.md)；[统一进度与待办](../../../../docs/PROJECT_CONTEXT.md)。
 - [L1 需求、验收与追溯](L1-requirements.md)；[L2 架构与边界](L2-architecture.md)。
-- 本模块拥有需求：REQ-39, REQ-40。跨模块需求引用原编号，不重复声明。
+- 本模块拥有需求：REQ-39, REQ-40, REQ-52。跨模块需求引用原编号，不重复声明。
 
 ## 输入、输出与联动
 
@@ -29,7 +29,8 @@
 
 | 相对本目录的位置 | 用途与实际状态 |
 | --- | --- |
-| [task1.py](../task1.py) | 空占位：分段运动/区域关系单选问答。 |
+| [task1.py](../task1.py) | 分段和区域单选问答入口，支持假模型、并发、失败诊断和 SQLite 续跑。 |
+| [task1_digest.py](../task1_digest.py) | 纯函数生成题干、数值证据、候选阶段及四个原始选项。 |
 | [task2.py](../task2.py) | 核验发布包与预计算向量身份，逐题排序并写出任务二实验结果及摘要。 |
 | [task3.py](../task3.py) | 空占位：航迹与候选文本的联合研判。 |
 | [__init__.py](../__init__.py) | 包标记。 |
@@ -37,6 +38,34 @@
 | `AGENTS.md` | 修改本目录前的阅读入口与变更规则。 |
 
 ## 如何运行或验收
+
+### 任务一聊天入口
+
+从工程根目录指定解包后的 stage2。第一次命令保存 73 条，第二次复用同一目录继续。假模型固定选 A，且每次进程注入一次可重试限流。
+
+```powershell
+$env:PYTHONPATH = 'src'
+$release = 'PATH_TO_STAGE2'
+python -B -m b01.tasks.task1 --stage-root $release --output-dir outputs/task1_mock --mock --max-new 73
+python -B -m b01.tasks.task1 --stage-root $release --output-dir outputs/task1_mock --mock
+```
+
+真实端点就绪后，设置 `LLM_MODEL`、`LLM_BASE_URL`、`LLM_API_KEY`，使用新运行目录并省略 `--mock`。
+
+少量真实样本联调用 [30 题分层入口](../../../../scripts/docs/README.md)，它复用本任务的摘要和模型客户端。联调产物留在本地供复核。
+
+P4 逐选项提示使用 `--phase-evidence` 指向由同一发布包生成的 P2 输出目录。入口核对两份题目文件的摘要和逐题覆盖，检查点绑定证据文件指纹。每项保留原文、逐条核验状态和相应观测，模型返回单字母选项及 80 字以内理由。省略此参数可重用 P3 的平铺摘要入口。
+
+```powershell
+$env:LLM_MODEL = '服务发布的模型名'
+$env:LLM_BASE_URL = 'http://host:8000/v1'
+$env:LLM_API_KEY = ''
+python -B -m b01.tasks.task1 --stage-root $release --output-dir outputs/task1_live
+```
+
+`run_manifest.json` 记录检查点身份、覆盖、失败、重试和实际并发。结果全覆盖后写出任务一的 `submission.jsonl`、摘要清单与 `decisions.jsonl`。后者额外保存简短理由和每题摘要指纹。假模型的结果位于 `MOCK_ONLY_DO_NOT_UPLOAD`。正式初赛仍需任务一和任务二的完整结果。
+
+### 任务二预计算向量入口
 
 在工程根目录运行 `python -m unittest tests.test_task2 -v` 可复现合成测试。安装项目或把 `src` 加入 `PYTHONPATH` 后，命令入口如下。
 
