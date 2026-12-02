@@ -1,0 +1,61 @@
+[
+  {
+    "sample_id": "retrieval_000001",
+    "duration_lower_bound_s": 1740,
+    "decomposition": "巡航至少5分钟直接转跑道形至少10分钟。A内一次停留与机动重叠至少5分钟，离开在机动开始后24–30分钟。",
+    "events": {"cruise": ["cruise", 300], "maneuver": ["racetrack", 600], "visit": ["region", 300, "区域 A"]},
+    "relations": [["direct", "cruise", "maneuver"], ["overlap", "maneuver", "visit", 300],
+                  ["exit_offset", "visit", "maneuver", 1440, 1800]]
+  },
+  {
+    "sample_id": "retrieval_000002",
+    "duration_lower_bound_s": 600,
+    "decomposition": "跑道形至少10分钟，完全处于一次A内连续逗留，机动期间观测高度1000–9000米。",
+    "events": {"maneuver": ["racetrack", 600], "visit": ["region", 600, "区域 A"]},
+    "relations": [["contains", "visit", "maneuver"], ["band", "maneuver", "height", 1000, 9000]]
+  },
+  {
+    "sample_id": "retrieval_000003",
+    "duration_lower_bound_s": 1800,
+    "decomposition": "巡航至少10分钟直接转8字形至少20分钟，A内同次逗留包含整个8字形。",
+    "events": {"cruise": ["cruise", 600], "maneuver": ["figure_eight", 1200], "visit": ["region", 1200, "区域 A"]},
+    "relations": [["direct", "cruise", "maneuver"], ["contains", "visit", "maneuver"]]
+  },
+  {
+    "sample_id": "retrieval_000005",
+    "duration_lower_bound_s": 1200,
+    "decomposition": "巡航至少5分钟直接转跑道形至少15分钟，A内同次逗留包含整个巡航。",
+    "events": {"cruise": ["cruise", 300], "maneuver": ["racetrack", 900], "visit": ["region", 300, "区域 A"]},
+    "relations": [["direct", "cruise", "maneuver"], ["contains", "visit", "cruise"]]
+  },
+  {
+    "sample_id": "retrieval_000015",
+    "duration_lower_bound_s": 1200,
+    "decomposition": "跑道形至少20分钟，机动期间高度-1000–1000米，与A内同次逗留重叠至少5分钟。",
+    "events": {"maneuver": ["racetrack", 1200], "visit": ["region", 300, "区域 A"]},
+    "relations": [["band", "maneuver", "height", -1000, 1000], ["overlap", "maneuver", "visit", 300]]
+  },
+  {
+    "sample_id": "retrieval_000019",
+    "duration_lower_bound_s": 900,
+    "decomposition": "巡航至少5分钟直接转盘旋至少10分钟，A内一次逗留包含整个盘旋，盘旋限速200 km/h。",
+    "events": {"cruise": ["cruise", 300], "maneuver": ["orbit", 600], "visit": ["region", 600, "区域 A"]},
+    "relations": [["direct", "cruise", "maneuver"], ["contains", "visit", "maneuver"],
+                  ["band", "maneuver", "speed_kmh", null, 200]]
+  },
+  {
+    "sample_id": "retrieval_000022",
+    "duration_lower_bound_s": 0,
+    "decomposition": "以同一条观测同时落在区域D内和60–75 m/s内为诊断口径。",
+    "events": {"visit": ["region", 0, "区域 D"]},
+    "relations": [["some_point_band", "visit", "speed", 60, 75]]
+  },
+  {
+    "sample_id": "retrieval_000040",
+    "duration_lower_bound_s": 0,
+    "decomposition": "航迹起始时刻落在指定UTC日期时段，出现起飞过程，并至少一次观测经过区域F。",
+    "start_window": ["2025-03-04T10:00:00Z", "2025-03-04T18:00:00Z"],
+    "events": {"takeoff": ["takeoff", 0], "visit": ["region", 0, "区域 F"]},
+    "relations": []
+  }
+]

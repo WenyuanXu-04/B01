@@ -31,6 +31,7 @@
 | --- | --- |
 | [inspect_data.py](../inspect_data.py) | 已实现：转入数据层检查 CLI，全量读题目和 CSV，输出质量报告与退出状态。 |
 | [check_spacetime.py](../check_spacetime.py) | 已实现：独立合成演示、真实时间与多边形形状兼容性检查；不解答区域题。 |
+| [p0_audit.py](../p0_audit.py) | P0 CPU 取证和本地提交格式演练。读原始发布包，输出事实诊断、候选计数和独立的占位格式产物。 |
 | [download_embedding.py](../download_embedding.py) | 已实现：按清单从官方魔搭下载，分段大文件并验证摘要。 |
 | [smoke_embedding.py](../smoke_embedding.py) | 已实现：准备少量图表，或显式绑定单设备后离线编码；保存向量、显存和耗时。 |
 | [check_environment.py](../check_environment.py) | 空占位：当前没有通用环境检查命令。 |
@@ -58,6 +59,19 @@
 ## 如何运行或验收
 
 从工程根目录按 [根 README 的快速上手](../../README.md) 执行。已实现的命令和输入/输出以对应入口说明为准；本目录为空或只管理资产时没有独立启动命令。
+
+P0 口径见 [结论](../../docs/p0_findings.md) 和 [20 题措辞对照](../../docs/p0_phase_review.md)。[任务一取证](../p0_task1.py)、[任务二取证](../p0_task2.py) 由 P0 入口调用，查询约束在 [人工拆解表](../p0_retrieval_cases.json)。
+
+从工程根目录使用下列命令。`--input-dir` 指向官方 stage2 解包目录，`--output-dir` 使用新的运行目录。
+
+```powershell
+$py = 'C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe'
+$release = 'E:\网信杯\数据集\B01赛题初赛数据集-stage2-A榜打榜使用\B01-初赛A榜打榜数据-发布版'
+& $py -B scripts/p0_audit.py --mode all --input-dir $release --output-dir outputs/p0_replay
+& $py -B scripts/p0_audit.py --mode examples
+```
+
+`--mode all` 生成任务一逐题断言和速度统计、任务二逐查询计数、合成样例及输入摘要。占位文件写到 `FORMAT_ONLY_DO_NOT_UPLOAD/output`。`--mode format` 可单独验证格式，显式指定本地输出目录。Linux 可将官方数据只读挂载到 `/input` 并将独立本地演练目录挂载到 `/output`。脚本只在 CPU 上运行。
 
 不要对占位文件执行后仅凭退出码认定功能成功。运行证据和限制见本模块 L1；官方赛题答案、训练结果、容器和完整任务链尚未因本说明而实现。
 
