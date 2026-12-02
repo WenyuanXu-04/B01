@@ -6,7 +6,7 @@
 
 第一次接手建议按顺序阅读本页 → [开发规范](AGENTS.md) → [当前进度与待办](docs/PROJECT_CONTEXT.md) → [模块文档总索引](docs/README.md)。只想复现今晚工作，可直接看下方“快速上手”。
 
-CPU 阶段实验见 [P0 格式与数据取证](docs/p0_findings.md) 和 [P1 插值、事件与留出结果](docs/p1_findings.md)。
+CPU 阶段实验见 [P0 格式与数据取证](docs/p0_findings.md)、[P1 插值与留出结果](docs/p1_findings.md) 和 [P2 阶段时间轴与召回诊断](docs/p2_findings.md)。
 
 ## 1. 我们究竟要做什么
 
@@ -127,7 +127,7 @@ flowchart LR
 | --- | --- | --- |
 | 代码 | `D:\B01` | `/home/cj/B01` |
 | 原始数据 | `data/raw/stage1`、`data/raw/stage2` | `/data/cj/b01/raw/stage1`、`/data/cj/b01/raw/stage2` |
-| 解释器 | 自己的 Python 3.12，建议项目 .venv | `/home/cj/.conda/envs/b01/bin/python` |
+| 解释器 | 本机 CPU 开发可用 Python 3.14 | `/home/cj/.conda/envs/b01/bin/python` |
 | 已核验模型 | 本地不要求下载 | `/data/cj/b01/models/Qwen3-VL-Embedding-2B/9f2f7e7` |
 | 大型运行产物 | `outputs/` | `/data/cj/b01/outputs/` |
 
@@ -135,20 +135,25 @@ flowchart LR
 
 ### 5.2 Windows 本地验证（PowerShell）
 
-先确认 `python --version` 为 3.12；若不是，使用自己的 Python 3.12 完整路径。无需修改系统包或共享环境。
+本地 CPU 开发和单元测试可用 PATH 中的 Python 3.14。评测和交付要求 Python **3.12**。交付前在容器或官方评测镜像内用 3.12 重跑单元测试、数据和入口检查。下列 Windows 命令从本工程根目录执行，直接使用 PATH 中的 `python`。虚拟环境引用的解释器若失效，用当前解释器重新创建独立环境。
 
 ```powershell
-cd D:\B01
 python --version
-python -m venv .venv
-.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
-.\.venv\Scripts\python.exe scripts/inspect_data.py --data-root data/raw --stage stage1 --stage stage2 --output outputs/onboarding/data.json
-.\.venv\Scripts\python.exe scripts/check_spacetime.py --output outputs/onboarding/spacetime.json
+$env:PYTHONPATH = 'src'
+python -B -m unittest discover -s tests -p "test_*.py"
+python -B scripts/inspect_data.py --data-root data/raw --stage stage1 --stage stage2 --output outputs/onboarding/data.json
+python -B scripts/check_spacetime.py --output outputs/onboarding/spacetime.json
+```
+
+有 Docker 的机器可先用只读挂载执行 3.12 CPU 回归。交付包还须在最终评测镜像核验 `/input` 到 `/output` 的完整入口。
+
+```powershell
+docker run --rm --mount "type=bind,source=$($PWD.Path),target=/work,readonly" -w /work -e PYTHONPATH=/work/src python:3.12-slim python -B -m unittest discover -s tests
 ```
 
 | 步骤 | 输入 | 输出和预期效果 |
 | --- | --- | --- |
-| 合成测试 | 测试自行创建的独立样本，不需官方数据/GPU | 当前应报告 97 tests、OK；覆盖范围见测试目录 |
+| 合成测试 | 测试自行创建的独立样本，不需官方数据/GPU | 报告全部测试通过，覆盖范围见测试目录 |
 | 输入检查 | 两批真实原始数据 | `data.json`；stage1 为 150题/2000轨迹，stage2 为 300题/15000轨迹；有质量警告但无结构错误时退出 0，不生成答案 |
 | 时空演示 | 内置独立合成观测 | `spacetime.json`；展示精确时间及边界/冲突的未知状态，不求解官方题目 |
 
@@ -159,8 +164,8 @@ python -m venv .venv
 本机准备图表只需 Pillow，不需本机安装 Torch 或 CUDA：
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install Pillow==12.2.0
-.\.venv\Scripts\python.exe scripts/smoke_embedding.py --prepare-only --output outputs/onboarding/charts_01
+python -m pip install Pillow==12.2.0
+python -B scripts/smoke_embedding.py --prepare-only --output outputs/onboarding/charts_01
 ```
 
 输入是 stage1 CSV 源顺序前几条航迹，输出 `track_00.png` 等三视图与 `inputs.json`；没有向量或任务答案。图表输出目录必须原本不存在，重复运行请换 `charts_02` 等新名称。

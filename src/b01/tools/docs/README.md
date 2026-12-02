@@ -8,7 +8,7 @@
 
 - [根开发规范](../../../../AGENTS.md)；[统一进度与待办](../../../../docs/PROJECT_CONTEXT.md)。
 - [L1 需求、验收与追溯](L1-requirements.md)；[L2 架构与边界](L2-architecture.md)。
-- 本模块拥有需求：REQ-28, REQ-29, REQ-30, REQ-49。跨模块需求引用原编号，不重复声明。
+- 本模块拥有需求：REQ-28, REQ-29, REQ-30, REQ-49, REQ-50。跨模块需求引用原编号，不重复声明。
 
 ## 输入、输出与联动
 
@@ -31,6 +31,8 @@
 | [geometry.py](../geometry.py) | 已实现：简单平面多边形有效性、点内外/边界、观测组区域事实；同刻分歧保持未知。 |
 | [kinematics.py](../kinematics.py) | 时间线性插值、距离和净转角、窗口极值、平均高度率、连续区域和数值带区间。 |
 | [events.py](../events.py) | 地面与飞行阶段、水平机动、高度和速度变化的诊断候选。区域规则问答与任务二共用。 |
+| [event_timeline.py](../event_timeline.py) | P2 为事件添加置信等级、时间夹逼和观测支持区间，按访问范围截取时保留原始起点。 |
+| [event_coverage.py](../event_coverage.py) | P2 补充重复的同向机动、平移后起飞和持续垂直趋势的候选。 |
 | [__init__.py](../__init__.py) | 包标记。 |
 | `docs/` | 本说明及 L1/L2；文档容器不继续创建 docs/docs。 |
 | `AGENTS.md` | 修改本目录前的阅读入口与变更规则。 |

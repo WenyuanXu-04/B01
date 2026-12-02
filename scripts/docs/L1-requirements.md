@@ -32,7 +32,7 @@
 
 | 需求 | 状态 | 实现定位与交付 | 验收标识 / 可执行测试 | 已有证据与验证范围 |
 | --- | --- | --- | --- | --- |
-| REQ-15 | ACTIVE | [数据检查](../inspect_data.py)、[时空检查](../check_spacetime.py)、[P1 诊断](../p1_audit.py) | TC-15；[数据契约](../../tests/test_data_contract.py)、[几何](../../tests/test_geometry.py)、[P1 合成验收](../../tests/test_p1_facts.py) | P1 隔离校准、留出和审计，保留断言覆盖率及候选计数 |
+| REQ-15 | ACTIVE | [数据检查](../inspect_data.py)、[时空检查](../check_spacetime.py)、[P1 诊断](../p1_audit.py)、[P2 阶段](../p2_audit.py)、[P2 召回](../p2_recall.py) | TC-15；[数据契约](../../tests/test_data_contract.py)、[几何](../../tests/test_geometry.py)、[P1 合成验收](../../tests/test_p1_facts.py)、[P2 合成验收](../../tests/test_p2_timeline.py) | P2 输出阶段证据、原因码和逐轨召回复核 |
 | REQ-16 | ACTIVE | [scripts/smoke_embedding.py](../smoke_embedding.py)、[scripts/download_embedding.py](../download_embedding.py) | TC-16；待编写独立可执行测试；已有运行证据不等于完整单测 | docs/embedding_smoke.md：实际 GPU 编码、输出复算通过；未全面单测失败路径 |
 
 ## 迁移与维护边界

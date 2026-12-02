@@ -48,6 +48,16 @@
 - 对外状态：可用事实、诊断候选、证据不足。
 - 验收测试定义 TC-49：合成轨迹检验跨采样点插值、区间量、持续时长及阶段和形状正反例。
 
+## @req REQ-50 阶段时间轴应说明证据和判定限制
+
+- 需求状态：ACTIVE。
+- 功能：提供带证据区间和置信等级的阶段时间轴，区分原始检测和补充检测。
+- 原因：使时间窗、转段锚点、全轨迹出现及顺序能够使用同一证据。
+- 验收条件：返回可复核的候选边界、支撑观测和缺口，置信不足时保留未知，保留 P1 基线复跑。
+- 错误语义：无时间锚点、未检出该阶段、低置信或采样缺口可区分。
+- 对外状态：支持、矛盾、未知。保持诊断统计边界。
+- 验收测试定义 TC-50：合成检验阶段时间窗、开始锚点、全程顺序和形状覆盖。
+
 ## 需求—测试—实现追溯矩阵
 
 | 需求 | 状态 | 实现定位与交付 | 验收标识 / 可执行测试 | 已有证据与验证范围 |
@@ -56,6 +66,7 @@
 | REQ-29 | ACTIVE | [src/b01/tools/geometry.py](../geometry.py) | TC-29；[tests/test_geometry.py](../../../../tests/test_geometry.py) | 独立几何合成测试和实际区域形状兼容性通过；不等于题目求解 |
 | REQ-30 | ACTIVE | [src/b01/tools/geometry.py](../geometry.py)、[scripts/check_spacetime.py](../../../../scripts/check_spacetime.py) | TC-30；[tests/test_geometry.py](../../../../tests/test_geometry.py) | 现有工具只报告观测事实；无正式任务语义评测 |
 | REQ-49 | ACTIVE | [运动学](../kinematics.py)、[事件诊断](../events.py) | TC-49；[合成测试](../../../../tests/test_p1_facts.py) | P1 CPU 证据，不含正式语义得分 |
+| REQ-50 | ACTIVE | [阶段时间轴](../event_timeline.py)、[P2 阶段核验](../../../../scripts/p2_assertions.py) | TC-50；[合成测试](../../../../tests/test_p2_timeline.py) | P2 阶段及召回诊断 |
 
 ## 迁移与维护边界
 

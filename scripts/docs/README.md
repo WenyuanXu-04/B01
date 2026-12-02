@@ -33,6 +33,8 @@
 | [check_spacetime.py](../check_spacetime.py) | 已实现：独立合成演示、真实时间与多边形形状兼容性检查；不解答区域题。 |
 | [p0_audit.py](../p0_audit.py) | P0 CPU 取证和本地提交格式演练。读原始发布包，输出事实诊断、候选计数和独立的占位格式产物。 |
 | [p1_audit.py](../p1_audit.py) | P1 CPU 断言、事件及持续检索诊断。先冻结 50/50/100 分层和容差，再独立评估两个任务。 |
+| [p2_audit.py](../p2_audit.py) | P2 为每题输出阶段时间轴、三类核验及未知原因分布。 |
+| [p2_recall.py](../p2_recall.py) | P2 导出五条零命中查询的区域候选，结合逐轨人工复核统计阶段漏检和持续漏检。 |
 | [download_embedding.py](../download_embedding.py) | 已实现：按清单从官方魔搭下载，分段大文件并验证摘要。 |
 | [smoke_embedding.py](../smoke_embedding.py) | 已实现：准备少量图表，或显式绑定单设备后离线编码；保存向量、显存和耗时。 |
 | [check_environment.py](../check_environment.py) | 空占位：当前没有通用环境检查命令。 |
@@ -66,7 +68,7 @@ P0 口径见 [结论](../../docs/p0_findings.md) 和 [20 题措辞对照](../../
 从工程根目录使用下列命令。`--input-dir` 指向官方 stage2 解包目录，`--output-dir` 使用新的运行目录。
 
 ```powershell
-$py = 'C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe'
+$py = (Get-Command python -ErrorAction Stop).Source
 $release = 'E:\网信杯\数据集\B01赛题初赛数据集-stage2-A榜打榜使用\B01-初赛A榜打榜数据-发布版'
 & $py -B scripts/p0_audit.py --mode all --input-dir $release --output-dir outputs/p0_replay
 & $py -B scripts/p0_audit.py --mode examples
@@ -84,6 +86,17 @@ $p1Output = 'outputs/p1_replay'
 ```
 
 [P1 报告](../../docs/p1_findings.md) 记录分层结果、检测器适用范围与 30 条查询计数。
+
+P2 可复用前述 P1 产物。导出后检查候选迹线并填写复核文件。已有复核记录可以通过 `--manual-review` 复用，导出和分析均在本地执行。
+
+```powershell
+$p2Output = 'outputs/p2_replay'
+& $py -B scripts/p2_audit.py --input-dir $release --p1-output $p1Output --output-dir $p2Output
+& $py -B scripts/p2_recall.py --mode export --input-dir $release --p1-report "$p1Output/task2_summary.json" --output-dir $p2Output
+& $py -B scripts/p2_recall.py --mode review --output-dir $p2Output --p1-calibration "$p1Output/frozen_calibration.json" --manual-review outputs/p2_20261202/recall_manual_review.json
+```
+
+[P2 报告](../../docs/p2_findings.md) 记录三类阶段核验、无事实选项构成和召回复核。
 
 不要对占位文件执行后仅凭退出码认定功能成功。运行证据和限制见本模块 L1；官方赛题答案、训练结果、容器和完整任务链尚未因本说明而实现。
 
