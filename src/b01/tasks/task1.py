@@ -12,12 +12,13 @@ from contextlib import closing
 from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
+from random import Random
 from tempfile import NamedTemporaryFile
 from threading import Lock
 from time import monotonic, sleep
 
 from b01.data.readers import QUESTION_FILES, iter_questions, make_context
-from b01.models.llm_client import ChatClient, LLMConfig, ModelRequestError
+from b01.models.llm_client import ChatClient, LLMConfig, ModelRequestError, first_response_choice
 from b01.submission.validator import SubmissionSampleSpec, load_submission, validate_submission
 from b01.submission.writer import SubmissionProvenance, write_submission
 from b01.tasks.task1_digest import ASSERTION_TARGET_TOKENS, TARGET_TOKENS, build_assertion_digest, build_digest, split_choices
@@ -129,15 +130,42 @@ class LocalMock:
         return {"choices": [{"finish_reason": "stop", "message": {"content": content}}]}
 
 
-def _solve(client, question, evidence):
-    digest = build_digest(question) if evidence is None else build_assertion_digest(question, evidence)
-    result = client.complete(digest.text, tuple(label for label, _ in digest.options))
-    return {**asdict(result), "prompt_sha256": _sha(digest.text.encode("utf-8")),
+def option_order_for(sample_id):
+    """Seed the display-to-original permutation independently for each sample."""
+    seed = sha256(("b01-task1-option-order-v1\0" + sample_id).encode("utf-8")).digest()
+    order = list("ABCD")
+    Random(int.from_bytes(seed, "big")).shuffle(order)
+    return tuple(order)
+
+
+def _solve(client, question, evidence, shuffle_options=False):
+    order = option_order_for(question.identifier) if shuffle_options else None
+    digest = (build_digest(question) if evidence is None
+              else build_assertion_digest(question, evidence, option_order=order))
+    options = tuple(label for label, _ in digest.options)
+    started = monotonic()
+    try:
+        result = asdict(client.complete(digest.text, options))
+    except ModelRequestError as error:
+        first = error.first_response
+        choice = first_response_choice(first, options) if error.category == "invalid_response" else None
+        if choice is None:
+            raise
+        result = {"choice": choice, "reason": None, "attempts": error.attempts,
+                  "usage": asdict(error.usage) if error.usage else None, "format_error": error.diagnostic(),
+                  "first_response": first}
+    if order is not None:
+        label_map = dict(zip(options, order, strict=True))
+        result["model_choice"] = result["choice"]
+        result["choice"] = label_map[result["model_choice"]]
+        result["presented_to_original"] = label_map
+    return {**result, "seconds": round(monotonic() - started, 4),
+            "prompt_sha256": _sha(digest.text.encode("utf-8")),
             "estimated_input_tokens": digest.estimated_input_tokens, "over_target": digest.over_target,
             "omitted_fact_rows": digest.omitted_fact_rows, "omitted_events": digest.omitted_events}
 
 
-def _execute(db, client, selected, evidence):
+def _execute(db, client, selected, evidence, shuffle_options):
     failed = []
     attempted = 0
     stop = False
@@ -149,7 +177,8 @@ def _execute(db, client, selected, evidence):
                 question = next(remaining, None)
                 if question is None:
                     break
-                active[executor.submit(_solve, client, question, evidence.get(question.identifier))] = question.identifier
+                active[executor.submit(_solve, client, question, evidence.get(question.identifier),
+                                       shuffle_options)] = question.identifier
                 attempted += 1
             if not active:
                 break
@@ -159,7 +188,7 @@ def _execute(db, client, selected, evidence):
                 try:
                     success = job.result()
                 except ModelRequestError as error:
-                    failed.append({"sample_id": sample, **error.diagnostic()})
+                    failed.append({"sample_id": sample, **error.diagnostic(), "first_response": error.first_response})
                     stop |= error.category in GLOBAL_FAILURES
                 except ValueError:
                     failed.append({"sample_id": sample, "category": "digest",
@@ -207,7 +236,7 @@ def _publish(output, records, specs, provenance, results, guarded):
 
 
 def run(stage_root, output_dir, client=None, *, stage="stage2", mock=False, concurrency=4,
-        timeout_s=30.0, max_attempts=3, max_new=None, phase_evidence=None):
+        timeout_s=30.0, max_attempts=3, max_new=None, phase_evidence=None, shuffle_options=False):
     """Resume a local run. A full successful run publishes a task-one-only artifact."""
     started = monotonic()
     stage_root, output = Path(stage_root).resolve(), Path(output_dir).resolve()
@@ -215,6 +244,8 @@ def run(stage_root, output_dir, client=None, *, stage="stage2", mock=False, conc
         raise ValueError("task-one input and checkpoint output must use disjoint directories")
     if max_new is not None and (type(max_new) is not int or max_new < 1):
         raise ValueError("max-new must be a positive integer")
+    if shuffle_options and phase_evidence is None:
+        raise ValueError("option shuffling requires per-option phase evidence")
     if client is None:
         settings = {"concurrency": concurrency, "timeout_s": float(timeout_s), "max_attempts": max_attempts}
         client = (ChatClient(LLMConfig(MOCK_MODEL, "http://mock.invalid/v1", backoff_s=0, **settings),
@@ -245,6 +276,8 @@ def run(stage_root, output_dir, client=None, *, stage="stage2", mock=False, conc
               "phase_evidence_sha256": evidence_hash,
               "concurrency": config.concurrency, "timeout_s": float(config.timeout_s),
               "max_attempts": config.max_attempts, "backoff_s": float(config.backoff_s)}
+    if shuffle_options:
+        policy["option_order"] = "sample_sha256_shuffle_v1"
     identity = {"format": 1, "dataset": context.version, "stage": stage, "model": config.model,
                 "config_sha256": _sha(_json(policy).encode("utf-8")), "code_sha256": _code_hash()}
     output.mkdir(parents=True, exist_ok=True)
@@ -254,7 +287,7 @@ def run(stage_root, output_dir, client=None, *, stage="stage2", mock=False, conc
         if set(before) - {q.identifier for q in questions}:
             raise ValueError("checkpoint contains an unknown task-one question")
         todo = [q for q in questions if q.identifier not in before]
-        attempted, errors = _execute(db, client, todo if max_new is None else todo[:max_new], evidence)
+        attempted, errors = _execute(db, client, todo if max_new is None else todo[:max_new], evidence, shuffle_options)
         results = _results(db)
     if manifest != task1_input_manifest(stage_root):
         raise RuntimeError("task-one source changed during run; no result published")
@@ -287,11 +320,12 @@ def main(argv=None):
     parser.add_argument("--attempts", type=int, default=3)
     parser.add_argument("--max-new", type=int)
     parser.add_argument("--phase-evidence", type=Path, help="P2 output directory for per-option assertion prompts")
+    parser.add_argument("--shuffle-options", action="store_true", help="shuffle display letters with a stable per-question seed")
     args = parser.parse_args(argv)
     try:
         result = run(args.stage_root, args.output_dir, stage=args.stage, mock=args.mock,
                      concurrency=args.concurrency, timeout_s=args.timeout, max_attempts=args.attempts,
-                     max_new=args.max_new, phase_evidence=args.phase_evidence)
+                     max_new=args.max_new, phase_evidence=args.phase_evidence, shuffle_options=args.shuffle_options)
     except Task1BatchError as error:
         print(_json(error.report), file=sys.stderr)
         raise SystemExit(1) from None

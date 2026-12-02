@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass, replace
 from datetime import timedelta
 from itertools import pairwise
@@ -367,7 +368,7 @@ def _region_assertion_observations(question, stem):
     return window, violations, crossings
 
 
-def _assertion_line(number, fact, region_context):
+def _assertion_line(number, fact, region_context, *, compact=False):
     kind, status = fact["kind"], fact["status"]
     scope = fact.get("scope")
     window, violations, crossings = region_context
@@ -376,6 +377,9 @@ def _assertion_line(number, fact, region_context):
         claim = "所在区域 " + claim
     elif kind == "sample_entry_order":
         claim = "进入顺序 " + claim
+    if compact:
+        claim = {"sample_entry_order": "选项的进入顺序", "sample_enter_time": "选项的进入时刻",
+                 "sample_leave_time": "选项的离开时刻"}.get(kind, claim)
     value = fact.get("actual")
     if value is None:
         value = fact.get("observed")
@@ -394,14 +398,17 @@ def _assertion_line(number, fact, region_context):
     if reason := fact.get("unknown_reason"):
         evidence += f"（{UNKNOWN_REASON[reason]}）"
     time = scope or fact.get("window") or fact.get("time") or fact.get("endpoint_offset")
-    if time is None and window is not None:
+    if compact and fact.get("window") is not None and window is not None:
+        if list(map(float, fact["window"])) == [window.start, window.end]:
+            time = None
+    if time is None and window is not None and not compact:
         time = _span(window)
     region = fact.get("region", "")
     scope_text = f"{region} {('t=' + _assertion_value(time)) if time is not None else ''}".strip()
     return f"{number}【{ASSERTION_STATUS[status]}】{claim} | {scope_text + ' | ' if scope_text else ''}{evidence}"
 
 
-def build_assertion_digest(question, evidence):
+def build_assertion_digest(question, evidence, *, option_order=None):
     """Align frozen verifier evidence with the verbatim options. The model still chooses."""
     common = build_digest(question)
     if evidence["sample_id"] != question.identifier:
@@ -409,19 +416,48 @@ def build_assertion_digest(question, evidence):
     options = {item["option"]: item["assertions"] for item in evidence["options"]}
     if len(evidence["options"]) != len(common.options) or options.keys() != dict(common.options).keys():
         raise ValueError("task-one assertion evidence must cover all four options")
+    labels = tuple(label for label, _ in common.options)
+    original = labels if option_order is None else tuple(option_order)
+    if len(original) != len(labels) or set(original) != set(labels):
+        raise ValueError("option order must be a permutation of the original labels")
+    original_options = dict(common.options)
+    label_map = dict(zip(labels, original, strict=True))
+    common = replace(common, options=tuple((label, original_options[source]) for label, source in label_map.items()))
+    evidence_by_label = {label: options[source] for label, source in label_map.items()}
     region_context = (_region_assertion_observations(question, common.stem)
                       if question.regions else (None, [], {}))
-    lines = [common.stem, "逐项断言核验（t为相对秒，单位见各行；所有选项均可选）"]
-    for label, text in common.options:
-        lines.append(f"{label}. {text}")
-        lines.extend(_assertion_line(f"{label}{index}", fact, region_context)
-                     for index, fact in enumerate(options[label], 1))
-    lines.extend(("公共观测（起始UTC " + question.trajectory.start_time.isoformat() +
-                  "；相对秒；高m；速m/s；角°；正转为顺时针；高和速范围按最小/最大列出）",
-                  *common.observations, "阶段候选: " + ("；".join(common.timeline) or "无可用候选")))
-    lines.append("上表各项矛盾条数：" + " ".join(
-        f"{label}={sum(fact['status'] == 'contradicted' for fact in options[label])}"
-        for label, _ in common.options))
-    digest = "\n".join(lines)
-    return replace(common, text=digest, estimated_input_tokens=estimate_tokens(SYSTEM_PROMPT) + estimate_tokens(digest) + 10,
-                   target_tokens=ASSERTION_TARGET_TOKENS)
+    def render(compact, deduplicate=False):
+        lines = [common.stem, "逐项断言核验（t为相对秒，单位见各行；所有选项均可选）"]
+        if compact:
+            lines.append("简写断言的具体时刻、顺序见本选项原文；未单列t的区域断言沿用题干窗口。")
+        for label, text in common.options:
+            lines.append(f"{label}. {text}")
+            lines.extend(_assertion_line(f"{label}{index}", fact, region_context, compact=compact)
+                         for index, fact in enumerate(evidence_by_label[label], 1))
+        if deduplicate:
+            fields = [line.rsplit(" | ", 1)[-1] for line in lines
+                      if re.match(r"^[A-D]\d+【", line) and " | " in line]
+            shared = {field: f"V{index}" for index, (field, count) in enumerate(Counter(fields).items(), 1)
+                      if len(field) >= 20 and count >= 2}
+            for index, line in enumerate(lines):
+                if re.match(r"^[A-D]\d+【", line) and " | " in line:
+                    claim, value = line.rsplit(" | ", 1)
+                    if value in shared:
+                        lines[index] = f"{claim} | {shared[value]}"
+            lines.extend(("共用观测值（V编号对应计算值）", *(f"{alias}={field}" for field, alias in shared.items())))
+        lines.extend(("公共观测（起始UTC " + question.trajectory.start_time.isoformat() +
+                      "；相对秒；高m；速m/s；角°；正转为顺时针；高和速范围按最小/最大列出）",
+                      *common.observations, "阶段候选: " + ("；".join(common.timeline) or "无可用候选")))
+        lines.append("上表各项矛盾条数：" + " ".join(
+            f"{label}={sum(fact['status'] == 'contradicted' for fact in evidence_by_label[label])}"
+            for label, _ in common.options))
+        digest = "\n".join(lines)
+        return replace(common, text=digest, estimated_input_tokens=estimate_tokens(SYSTEM_PROMPT) + estimate_tokens(digest) + 10,
+                       target_tokens=ASSERTION_TARGET_TOKENS)
+
+    digest = render(compact=False)
+    if digest.over_target:
+        digest = render(compact=True)
+        if digest.over_target:
+            digest = render(compact=True, deduplicate=True)
+    return digest

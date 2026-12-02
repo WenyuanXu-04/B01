@@ -38,6 +38,7 @@ class ModelRequestError(RuntimeError):
         self.retry_after = retry_after
         self.shorten_reason = shorten_reason
         self.usage = None
+        self.first_response = None
 
     def diagnostic(self):
         info = {"category": self.category, "message": str(self), "attempts": self.attempts,
@@ -153,6 +154,25 @@ def _response_usage(response):
     return TokenUsage(*fields)
 
 
+def first_response_choice(snapshot, options):
+    """Read an exact model choice from a first response with separately invalid metadata."""
+    try:
+        result = json.loads(snapshot["content"], object_pairs_hook=_unique_fields, parse_constant=_invalid_constant)
+        choice = result["choice"]
+        return choice if type(choice) is str and choice in options else None
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _choice_snapshot(response):
+    try:
+        first, = response["choices"]
+        message = first["message"]
+        return {"finish_reason": first.get("finish_reason"), "content": message.get("content")}
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return {"raw_response": response}
+
+
 def _decode_decision(response, allowed):
     try:
         items = response["choices"]
@@ -246,6 +266,7 @@ class ChatClient:
         if self.config.model.rsplit("/", 1)[-1].casefold().startswith("qwen3-"):
             body["chat_template_kwargs"] = {"enable_thinking": False}
         total_usage = None
+        first_response = None
         for attempt in range(1, self.config.max_attempts + 1):
             try:
                 with self._slots:
@@ -259,6 +280,8 @@ class ChatClient:
                     finally:
                         with self._guard:
                             self._active -= 1
+                if attempt == 1:
+                    first_response = _choice_snapshot(response)
                 if usage := _response_usage(response):
                     total_usage = usage if total_usage is None else TokenUsage(
                         total_usage.prompt_tokens + usage.prompt_tokens,
@@ -269,6 +292,7 @@ class ChatClient:
             except ModelRequestError as error:
                 error.attempts = attempt
                 error.usage = total_usage
+                error.first_response = first_response
                 if not error.retryable or attempt == self.config.max_attempts:
                     raise
                 if error.shorten_reason:

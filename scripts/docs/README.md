@@ -36,6 +36,12 @@
 | [p2_audit.py](../p2_audit.py) | P2 为每题输出阶段时间轴、三类核验及未知原因分布。 |
 | [p2_recall.py](../p2_recall.py) | P2 导出五条零命中查询的区域候选，结合逐轨人工复核统计阶段漏检和持续漏检。 |
 | [p3_live_audit.py](../p3_live_audit.py) | 固定分层的 30 题真实端点联调，保存摘要、逐题用量、时延和 P2 一致率。 |
+| [p5_graphs.py](../p5_graphs.py) | 将检索文本转换为通用约束图。 |
+| [p5_candidates.py](../p5_candidates.py) | 流式扫描航迹库，逐档放宽并保留 top_k 条候选及事件证据。 |
+| [p5_retrieval.py](../p5_retrieval.py) | 生成候选证据，调用模型做列表重排并保存本地任务二结果。 |
+| [p5_submission.py](../p5_submission.py) | 对照 P2 统计任务一并合并两个任务，回读校验完整提交。 |
+| [p6_task1_compare.py](../p6_task1_compare.py) | 核验显示字母映射并对照两版任务一的 P2 矛盾和分布。 |
+| [p6_recall_diagnostic.py](../p6_recall_diagnostic.py) | 全库扫描五道覆盖补足题，对比独立放宽对严格候选的影响。 |
 | [download_embedding.py](../download_embedding.py) | 已实现：按清单从官方魔搭下载，分段大文件并验证摘要。 |
 | [smoke_embedding.py](../smoke_embedding.py) | 已实现：准备少量图表，或显式绑定单设备后离线编码；保存向量、显存和耗时。 |
 | [check_environment.py](../check_environment.py) | 空占位：当前没有通用环境检查命令。 |
@@ -109,6 +115,29 @@ python -B scripts/p3_live_audit.py --input-dir $release --p2-output $p2Output --
 
 ```powershell
 python -B scripts/p3_live_audit.py --input-dir $release --p2-output $p2Output --assertion-digest --reference-results outputs/p3_live_20261202_v2/results.json --output-dir outputs/p4_live_replay
+```
+
+### P5 任务二与本地合并
+
+沿用 P1 的图关系与 P2 的事件补充。与 P1 源摘要一致时可复用之前审阅的图，其余由查询文本生成。分档为严格、放宽时序、放宽时长、放宽区域重叠。前四档加总仍不足时，从全库补足，优先保留查询的绝对时间窗，再按已满足约束排序，单独记录覆盖补足档。候选集恰好逐题 `top_k`。模型重排短编号，客户端验证完整排列后映射到原航迹 ID。失败重试一次，兜底使用候选顺序。
+
+```powershell
+python -B scripts/p5_retrieval.py prepare --input-dir $release --p1-output $p1Output --output-dir outputs/p5_candidates
+python -B scripts/p5_retrieval.py rank --input-dir $release --candidate-file outputs/p5_candidates/candidates.json --output-dir outputs/p5_ranked
+python -B scripts/p5_submission.py --input-dir $release --phase-evidence $p2Output --task1-dir outputs/p5_task1 --task2-dir outputs/p5_ranked --candidate-file outputs/p5_candidates/candidates.json --output-dir outputs/p5_combined
+```
+
+任务一须另用包入口完成，`--phase-evidence` 使用同一个 P2 目录。任务二重排沿用同一端点环境变量。合并前核对数据、模型和产物指纹，并回读验证逐题数量、库内编号、去重、连续序号与 300 行覆盖。
+
+需要补跑重排失败项时，`--reuse-ranking` 可指向同一候选集的旧重排目录。入口核对端点配置、提示、候选集和旧结果，复用合法的模型顺序并重新请求剩余项，写入新的输出目录。
+
+### P6 置换对照与召回诊断
+
+任务一新版用独立目录，通过配对入口记录原字母分布、矛盾变化和采用结论。任务二从冻结的 P5 覆盖补足清单先按约束类型覆盖取样，再在同类中优先取原严格候选比例接近 `top_k` 的题。实验逐项调整直接转段、跑道形圈数代理或高度带。圈数代理仅基于已检出的跑道形区间，2 圈是诊断对照。摘要和逐航迹证据写到独立诊断目录。
+
+```powershell
+python -B scripts/p6_task1_compare.py --input-dir $release --phase-evidence $p2Output --baseline-dir outputs/p5_20261202/task1_complete --trial-dir outputs/p6_20261202/task1_permuted
+python -B scripts/p6_recall_diagnostic.py --input-dir $release --p5-candidates outputs/p5_20261202/task2_candidates_final/candidates.json --p1-output $p1Output --output-dir outputs/p6_diagnostic_replay
 ```
 
 不要对占位文件执行后仅凭退出码认定功能成功。运行证据和限制见本模块 L1；官方赛题答案、训练结果、容器和完整任务链尚未因本说明而实现。
