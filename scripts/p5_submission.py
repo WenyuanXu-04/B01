@@ -117,7 +117,9 @@ def merge(source, task2, candidate_file, output, metrics, first_records, first_s
     second_records = validate_submission(load_submission(rank_file), specs)
     for row in second_records:
         expected = {item["id"] for item in candidates["queries"][row["样本编号"]]["candidates"]}
-        if {item["航迹编号"] for item in row["结果"]} != expected:
+        actual = {item["航迹编号"] for item in row["结果"]}
+        subset_mode = second_run.get("candidate_mode") == "graded_shortlist"
+        if not (actual <= expected if subset_mode else actual == expected):
             raise ValueError("ranked result does not cover the query's candidate set")
     if len(first_records) != 200 or len(second_records) != 100 or source_manifest != read_manifest(source):
         raise ValueError("source changed or submission does not cover all 300 questions")
@@ -155,7 +157,6 @@ def main():
     if task1.is_relative_to(source) or source.is_relative_to(task1):
         parser.error("input and task-one output directories must be separate")
     metrics, records, specs, first_run = task1_metrics(source, args.phase_evidence, task1)
-    _save(task1 / "metrics.json", metrics)
     if all((args.task2_dir, args.candidate_file, args.output_dir)):
         output = args.output_dir.resolve()
         if output.is_relative_to(source) or source.is_relative_to(output):
@@ -164,6 +165,7 @@ def main():
     elif any((args.task2_dir, args.candidate_file, args.output_dir)):
         parser.error("merge requires task-two output, candidate file, and a new output directory")
     else:
+        _save(task1 / "metrics.json", metrics)
         report = metrics
     print(json.dumps(report, ensure_ascii=True))
 

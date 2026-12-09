@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from decimal import Decimal
 from pathlib import Path
+from threading import Event
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -14,7 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from b01.data.readers import iter_questions, make_context
 from b01.data.schemas import Region
-from b01.models.llm_client import ChatClient, LLMConfig
+from b01.models.llm_client import ChatClient, LLMConfig, ModelRequestError
+from b01.pipeline import _task1_row, _task2_row
 from b01.tools.kinematics import Sample, Span, TrackSeries
 from b01.tasks.task1 import MOCK_MODEL, _solve, option_order_for, run, task1_input_manifest
 from b01.tasks.task1_digest import split_choices
@@ -100,6 +102,35 @@ class CandidateTests(unittest.TestCase):
 
 
 class RankingTests(unittest.TestCase):
+    def test_b_board_model_path_passes_the_graph_to_the_rank_prompt(self):
+        question = SimpleNamespace(identifier="example", top_k=2, instruction="随后盘旋", regions=())
+        case = prepare(question, {"events": {"e": ["orbit", 120]}, "relations": []})
+        candidates = [{"id": ident, "start": "2025-01-01T00:00:00Z", "track_span": [0, 300, 300],
+                       "soft_score": .9, "satisfied": ["Ee"], "partial": [], "unmet": [], "timeline": [],
+                       "region_visits": {}, "other_phases": []} for ident in ("x", "y")]
+        client = RankingChatClient(LLMConfig("Qwen3-4B-AWQ", "http://mock.invalid"))
+        usage = {"prompt_tokens": 10, "completion_tokens": 4, "total_tokens": 14}
+        with patch.object(client, "_post", return_value={**ranked([2, 1]), "usage": usage}) as post:
+            self.assertEqual(_task2_row(case, candidates, client, Event()), (["y", "x"], "model", usage, 1))
+        self.assertIn("Ee 盘旋≥120秒", post.call_args.args[0]["messages"][1]["content"])
+
+    def test_b_board_propagates_other_gateway_request_rejections(self):
+        rejection = ModelRequestError("request_rejected", "rejected", status_code=422, response_body="response_format")
+        with self.assertRaises(ModelRequestError), patch("b01.pipeline.analyze_question", return_value={}), \
+                patch("b01.pipeline.evaluate"), patch("b01.pipeline._solve", side_effect=rejection):
+            _task1_row(SimpleNamespace(), object(), Event())
+
+        question = SimpleNamespace(identifier="example", top_k=1, instruction="随后盘旋", regions=())
+        case = prepare(question, {"events": {"e": ["orbit", 120]}, "relations": []})
+        candidate = {"id": "x", "start": "2025-01-01T00:00:00Z", "track_span": [0, 300, 300],
+                     "soft_score": .9, "satisfied": [], "partial": [], "unmet": [], "timeline": [],
+                     "region_visits": {}, "other_phases": []}
+        client = RankingChatClient(LLMConfig("Qwen3-8B-AWQ", "http://mock.invalid"))
+        with patch.object(client, "_post", side_effect=rejection) as post, self.assertLogs("b01.models.llm_client", "ERROR"):
+            with self.assertRaises(ModelRequestError):
+                _task2_row(case, [candidate], client, Event())
+        self.assertEqual(post.call_count, 1)
+
     def test_validates_length_uniqueness_and_candidate_membership(self):
         allowed = {1, 2}
         self.assertEqual(parse_order(ranked([2, 1]), allowed, 2)[0], [2, 1])
@@ -137,7 +168,7 @@ class TaskOnePreservationTests(unittest.TestCase):
 
     def test_option_permutation_moves_text_assertions_and_maps_choice_back(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory) / "input"
             example_release(root, n=1)
             context = make_context("stage2", task1_input_manifest(root))
             question, = iter_questions(root, context, "segment")
@@ -163,6 +194,14 @@ class TaskOnePreservationTests(unittest.TestCase):
             decision = _solve(client, question, phase, shuffle_options=True)
             self.assertEqual(decision["choice"], "C")
             self.assertEqual(decision["presented_to_original"][decision["model_choice"]], "C")
+            evidence = root / "evidence"
+            evidence.mkdir()
+            (evidence / "run_phase.json").write_text(
+                json.dumps({"source_manifest": task1_input_manifest(root)}), encoding="utf-8")
+            (evidence / "phase_assertions.jsonl").write_text(json.dumps(phase) + "\n", encoding="utf-8")
+            report = run(root, Path(directory) / "default", client, mock=True, phase_evidence=evidence)
+            self.assertEqual(report["policy"]["option_order"], "sample_sha256_shuffle_v1")
+            self.assertEqual(json.loads(Path(report["decisions"]).read_text(encoding="utf-8"))["choice"], "C")
 
 
 if __name__ == "__main__":

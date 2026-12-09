@@ -58,14 +58,14 @@ P4 逐选项提示使用 `--phase-evidence` 指向由同一发布包生成的 P2
 
 P5 对超长题压缩重复断言字段和观测值，保留原选项与状态。若重试耗尽且首份结果可解析出单个合法选项，保留首份模型的选项和原始回应，任务一统计将其计为模型格式失败。首份结果无法解析出合法选项时，检查点保持部分完成。
 
-P6 的实测结果满足采用条件，后续任务一运行使用 `--shuffle-options` 和 `--phase-evidence`。决策明细保留显示字母和映射，写入的选项恢复为原始字母。评估须使用新目录，基线文件可由 [配对统计入口](../../../../scripts/p6_task1_compare.py) 只读对照。
+P7 在逐选项核验入口默认启用 P6 的显示置换。决策明细保留显示字母和映射，写入的选项恢复为原始字母。可用 `--no-shuffle-options` 复现旧提示顺序。评估须使用新目录，基线文件可由 [配对统计入口](../../../../scripts/p6_task1_compare.py) 只读对照。
 
 ```powershell
 $env:LLM_MODEL = '服务发布的模型名'
 $env:LLM_BASE_URL = 'http://host:8000/v1'
 $env:LLM_API_KEY = ''
 $phaseEvidence = 'PATH_TO_P2_OUTPUT'
-python -B -m b01.tasks.task1 --stage-root $release --phase-evidence $phaseEvidence --shuffle-options --attempts 2 --output-dir outputs/task1_live_permuted
+python -B -m b01.tasks.task1 --stage-root $release --phase-evidence $phaseEvidence --attempts 2 --output-dir outputs/task1_live_permuted
 ```
 
 `run_manifest.json` 记录检查点身份、覆盖、失败、重试和实际并发。结果全覆盖后写出任务一的 `submission.jsonl`、摘要清单与 `decisions.jsonl`。后者额外保存简短理由和每题摘要指纹。假模型的结果位于 `MOCK_ONLY_DO_NOT_UPLOAD`。正式初赛仍需任务一和任务二的完整结果。

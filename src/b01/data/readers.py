@@ -102,11 +102,12 @@ def _reject_constant(value: str) -> None:
     raise DataFormatError(f"nonstandard JSON constant: {value}")
 
 
-def read_manifest(stage_root: Path) -> list[dict[str, Any]]:
+def read_manifest(stage_root: Path, *, include_release_metadata: bool = True) -> list[dict[str, Any]]:
     """Hash task inputs and release notes; exclude generated artifacts."""
     names = [*QUESTION_FILES.values(), TRACK_FILE]
-    names += [name for name in ("README.md", "submission.jsonl", "traj_result.jsonl")
-              if (stage_root / name).is_file()]
+    if include_release_metadata:
+        names += [name for name in ("README.md", "submission.jsonl", "traj_result.jsonl")
+                  if (stage_root / name).is_file()]
     result = []
     for name in sorted(names):
         path = stage_root / name

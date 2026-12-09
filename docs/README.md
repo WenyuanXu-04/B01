@@ -15,6 +15,20 @@
 | [competition/官方任务书](competition/B01多模态数据语义理解-赛题任务详情.pdf) | 赛题唯一规则依据；这里不修改原文件。 |
 | [rules_checklist.md](rules_checklist.md) | 官方条款位置、发布差异与待澄清问题。 |
 | [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | 唯一当前进度、已确认决策与改动记录；不另外建待办或 progress 文档。 |
+| [technical_report_draft.md](technical_report_draft.md) | p26 交付路线、实验对照、A 榜与本地数字、B 榜复现方式。 |
+| [final_handover.md](final_handover.md) | p26 一页收官说明、交付物、分项估计与路线取舍。 |
+| [delivery_checklist_20261215.md](delivery_checklist_20261215.md) | 12/15 前的交付状态、平台动作和待确认项。 |
+| [p27_findings.md](p27_findings.md) | 任务一题干分类、方面匹配和两个破并列对照。 |
+| [p28_findings.md](p28_findings.md) | 文本、数值和时间中心性对照及覆盖。 |
+| [p30_external_data_assessment.md](p30_external_data_assessment.md) | adsb.lol 历史归档与实时 API 的实测评估：格式、许可、覆盖与可用边界。 |
+| [p30_dataset_upgrade_plan.md](p30_dataset_upgrade_plan.md) | 数据集驱动的模型升级提案、分阶段门槛与合规风险；未改动 p26。 |
+| [p30_feasibility_review.md](p30_feasibility_review.md) | P30 的 Codex/红队评审：域选样更正、合规结论、算力修正与 12/07–12/15 排期。 |
+| [p31_training_first_plan.md](p31_training_first_plan.md) | 训练优先的 8 天执行方案：断言判定器、硬门与回退开关、收益上界与概率。 |
+| [p31_handover.md](p31_handover.md) | **新会话入口**：状态、环境、Codex/服务器命令、每轮协议、坑与红线。 |
+| [p31_kickoff_prompt.md](p31_kickoff_prompt.md) | 新对话的第一条消息模板（复制即用）。 |
+| [p31_progress/](p31_progress/README.md) | 逐轮进度记录（跨对话连续性的唯一载体）。 |
+| [p31_technical_design.md](p31_technical_design.md) ／ [p31_技术方案.docx](p31_技术方案.docx) | 训练路线技术方案：训练什么、语料怎么用、模型结构与参数、端到端流程、排期、改进空间与开工前待决事项。 |
+| [p31_team_brief.md](p31_team_brief.md) ／ [p31_团队说明.docx](p31_团队说明.docx) | 给同伴看的方案说明（含合规解释、排期、风险与 5 个待商量问题）；DOCX 由 [导出脚本](../scripts/export_team_brief_docx.py) 生成。 |
 | [architecture.md](architecture.md) | 项目级分层导航；具体契约归模块 L1/L2。 |
 | [model_registry.md](model_registry.md) | 候选模型来源、许可、规模与验证状态。 |
 | [data_audit.md](data_audit.md) | 两批原始包的质量和字段核查。 |

@@ -1,1 +1,6 @@
-# 官方评测入口占位，尚不可执行推理；使用 LF 换行。
+#!/bin/sh
+set -eu
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export PYTHONPATH="$ROOT/src:$ROOT/scripts"
+exec python3 -m b01.cli "$@"

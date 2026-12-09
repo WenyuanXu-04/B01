@@ -2,7 +2,9 @@
 
 这是网信杯 B01 比赛的工程：让模型结合航空器的时间、经纬度、高度、速度等航迹观测与自然语言，回答运动/区域问题、检索符合描述的航迹，并在后续联合相关文本给出研判及依据。
 
-**P5 已用 Qwen3-4B-AWQ 生成任务一 200 题和任务二 100 题，并通过本地合并校验。** 任务二使用约束图候选和模型列表重排。入口与分档见 [P5 运行说明](scripts/docs/README.md#p5-任务二与本地合并)。`run.sh`、Dockerfile 和统一入口仍是占位。
+**P8 A 榜结果的公开得分为 52.01，P16 为确认保留的 A 榜版本。** P19 在 Python 3.12 容器中验证 B 榜代码包的真实模型和自动降级路径。容器从原始输入重算两项任务，正式语义决策优先走已配置的中枢模型。降级路径用于模型服务故障时的结果连续性。
+
+**P7 已校验置换版任务一与 P5 任务二的 300 行合并基线。** 逐选项核验默认启用置换。任务二单独完成 61 道覆盖补足题的连续事件复扫和 59 道软候选重排。 [P7 运行说明](scripts/docs/README.md#p7-连续阶段与软评分)
 
 第一次接手建议按顺序阅读本页 → [开发规范](AGENTS.md) → [当前进度与待办](docs/PROJECT_CONTEXT.md) → [模块文档总索引](docs/README.md)。只想复现今晚工作，可直接看下方“快速上手”。
 
@@ -116,8 +118,8 @@ flowchart LR
 | [requirements-embedding.txt](requirements-embedding.txt) | 已用于最小编码的可选模型直接依赖；完整 freeze 在运行证据中 |
 | [.gitignore](.gitignore) | 排除数据/权重/缓存/凭据/产物，保留模块说明 |
 | [.rsyncignore](.rsyncignore) | 代码同步排除规则；资产目录仅同步说明，不发送数据/权重 |
-| [.env.example](.env.example) | 未来中枢配置字段提示，尚未有读取实现，不放真实凭据 |
-| [run.sh](run.sh)、[Dockerfile](Dockerfile) | 空占位；目前不能用于正式评测或容器启动 |
+| [.env.example](.env.example) | 中枢模型服务的进程环境变量示例，包内生成无凭据的 `.env` |
+| [run.sh](run.sh)、[Dockerfile](Dockerfile) | Python 3.12 B 榜容器入口 |
 
 ## 5. 快速上手：本机改代码 → 同步 → 服务器验证
 
@@ -147,7 +149,18 @@ python -B scripts/inspect_data.py --data-root data/raw --stage stage1 --stage st
 python -B scripts/check_spacetime.py --output outputs/onboarding/spacetime.json
 ```
 
-有 Docker 的机器可先用只读挂载执行 3.12 CPU 回归。交付包还须在最终评测镜像核验 `/input` 到 `/output` 的完整入口。
+### B 榜本地闭环
+
+`/input` 包含 `task1/01_segment_questions.jsonl`、`task1/02_region_questions.jsonl`、`task2/01_retrieval_questions.jsonl` 和 `task2/02_tracks.csv`。从代码包解压后的根目录构建和启动。
+
+```sh
+docker build -t b01-p11 .
+docker run --rm --network none \
+  --mount "type=bind,source=$PWD/input,target=/input,readonly" \
+  --mount "type=bind,source=$PWD/output,target=/output" b01-p11 --facts-only
+```
+
+联网模型模式可移除 `--facts-only` 和 `--network none`，通过进程环境提供赛方允许的 `LLM_MODEL`、`LLM_BASE_URL`、`LLM_API_KEY`。标准输出的运行摘要按任务记录决策路径、请求与 token 用量，以及各阶段耗时。结果发布前执行逐题结构、候选归属和覆盖校验，并回读 `/output/submission.jsonl`。打包入口见 [脚本说明](scripts/docs/README.md)，随包使用[交付说明](docs/b_board_readme.md)。
 
 ```powershell
 docker run --rm --mount "type=bind,source=$($PWD.Path),target=/work,readonly" -w /work -e PYTHONPATH=/work/src python:3.12-slim python -B -m unittest discover -s tests

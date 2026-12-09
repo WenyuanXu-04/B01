@@ -1,0 +1,47 @@
+{
+  "generated": "2026-12-09",
+  "base": "p26/B01_结果文件_20261204b.zip",
+  "overrides": {
+    "seg_000025": {
+      "option": "B",
+      "supports": 3,
+      "reason": "fully_verified"
+    },
+    "seg_000027": {
+      "option": "A",
+      "supports": 5,
+      "reason": "fully_verified"
+    },
+    "seg_000028": {
+      "option": "C",
+      "supports": 5,
+      "reason": "fully_verified_unique"
+    },
+    "seg_000033": {
+      "option": "D",
+      "supports": 5,
+      "reason": "fully_verified_unique"
+    },
+    "seg_000037": {
+      "option": "A",
+      "supports": 5,
+      "reason": "fully_verified"
+    },
+    "seg_000038": {
+      "option": "D",
+      "supports": 5,
+      "reason": "fully_verified"
+    },
+    "seg_000042": {
+      "option": "B",
+      "supports": 5,
+      "reason": "fully_verified_unique"
+    },
+    "seg_000043": {
+      "option": "D",
+      "supports": 5,
+      "reason": "fully_verified_unique"
+    }
+  },
+  "sha256": "dfee1b486cf18bde45c45b3a1f3c21dc2d7bab74031040caf5a1b639d7f97928"
+}

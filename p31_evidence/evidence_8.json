@@ -1,0 +1,3207 @@
+[
+ {
+  "case_id": "seg_000025",
+  "option": "B",
+  "p26_option": null,
+  "supports": 3,
+  "assertions": [
+   {
+    "kind": "event",
+    "label": "decel",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "1f7ce0a2017f4e2b362d9a5a"
+    ]
+   },
+   {
+    "kind": "event",
+    "label": "accel",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "d3d7e90452fdba3cc5611e80"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_coherent_stage_chain",
+    "window_s": null,
+    "evidence_ids": [
+     "1f7ce0a2017f4e2b362d9a5a",
+     "d3d7e90452fdba3cc5611e80"
+    ]
+   }
+  ],
+  "events": [
+   {
+    "event_id": "1f7ce0a2017f4e2b362d9a5a",
+    "class": "减速",
+    "start_s": 0.0,
+    "end_s": 990.0,
+    "confidence": null,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "36b2289a25ac7374777620ed",
+    "class": "巡航",
+    "start_s": 0.0,
+    "end_s": 1960.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "912136095f5b50949f9caf97",
+    "class": "停放",
+    "start_s": 0.0,
+    "end_s": 1990.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "f097aa99534e9960c3df93dd",
+    "class": "匀速",
+    "start_s": 0.0,
+    "end_s": 1990.0,
+    "confidence": 0.9977193049700481,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "f9bcd28ab10d0aae66d84d75",
+    "class": "平高",
+    "start_s": 0.0,
+    "end_s": 1990.0,
+    "confidence": 0.9999988384901589,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "1ae3c03a17157f986b358250",
+    "class": "接地",
+    "start_s": 0.0,
+    "end_s": 1990.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "c243ceb21c08d344b8640de9",
+    "class": "滑行",
+    "start_s": 0.0,
+    "end_s": 1990.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "c8b059d863eed40e0dc4153a",
+    "class": "直线",
+    "start_s": 0.0,
+    "end_s": 1990.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "7e57248cb618e02bc2fcff52",
+    "class": "起飞",
+    "start_s": 0.0,
+    "end_s": 1990.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "5dff980a9450d41b8115c0f6",
+    "class": "高度保持",
+    "start_s": 0.0,
+    "end_s": 1990.0,
+    "confidence": 0.9999988384901589,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "d3d7e90452fdba3cc5611e80",
+    "class": "加速",
+    "start_s": 1000.0,
+    "end_s": 1990.0,
+    "confidence": null,
+    "status": "confirmed",
+    "subtype": ""
+   }
+  ]
+ },
+ {
+  "case_id": "seg_000027",
+  "option": "A",
+  "p26_option": null,
+  "supports": 5,
+  "assertions": [
+   {
+    "kind": "event",
+    "label": "straight",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "2cdc349ed10a673f9db4952b",
+     "d8089cfd4d7ad91307ec55ea",
+     "dcf4e0859133fa12bcc40c53",
+     "f5413e99fb15a89240f0049f"
+    ]
+   },
+   {
+    "kind": "event",
+    "label": "orbit",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "8c41d8589ac7462d1e5b20ec"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_phase_at_boundary",
+    "window_s": null,
+    "evidence_ids": [
+     "2cdc349ed10a673f9db4952b"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_phase_at_boundary",
+    "window_s": null,
+    "evidence_ids": [
+     "8c41d8589ac7462d1e5b20ec"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_coherent_stage_chain",
+    "window_s": null,
+    "evidence_ids": [
+     "2cdc349ed10a673f9db4952b",
+     "8c41d8589ac7462d1e5b20ec"
+    ]
+   }
+  ],
+  "events": [
+   {
+    "event_id": "8b48dc549c45a4b6c04668e2",
+    "class": "巡航",
+    "start_s": 0.0,
+    "end_s": 790.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "2cdc349ed10a673f9db4952b",
+    "class": "直线",
+    "start_s": 0.0,
+    "end_s": 860.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "347d00fec045d928b1219d18",
+    "class": "平高",
+    "start_s": 0.0,
+    "end_s": 1600.0,
+    "confidence": 0.9999990758742978,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "02028e30844bead3400da410",
+    "class": "高度保持",
+    "start_s": 0.0,
+    "end_s": 1600.0,
+    "confidence": 0.9999990758742978,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "71834b6d5a114d7a2b5abaeb",
+    "class": "停放",
+    "start_s": 0.0,
+    "end_s": 1610.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "5c9efebab834559f0631b570",
+    "class": "匀速",
+    "start_s": 0.0,
+    "end_s": 1610.0,
+    "confidence": 0.9951548110535077,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "133d0e215b2e31d0c96e1696",
+    "class": "接地",
+    "start_s": 0.0,
+    "end_s": 1610.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "ff18c72487113975e20f5f13",
+    "class": "滑行",
+    "start_s": 0.0,
+    "end_s": 1610.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "74ebca20f5396aaea126ba5c",
+    "class": "起飞",
+    "start_s": 0.0,
+    "end_s": 1610.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "73ee7668643072dc254ca02b",
+    "class": "速度阶梯",
+    "start_s": 0.0,
+    "end_s": 1610.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "48a57f6e729b297ab9e92930",
+    "class": "转弯",
+    "start_s": 770.0,
+    "end_s": 900.0,
+    "confidence": 0.9610606524433486,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "8c41d8589ac7462d1e5b20ec",
+    "class": "盘旋",
+    "start_s": 770.0,
+    "end_s": 1580.0,
+    "confidence": 0.986125695684315,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "9982b279f9e8b5a5803d1f8b",
+    "class": "转弯",
+    "start_s": 780.0,
+    "end_s": 1140.0,
+    "confidence": 0.9998105195838243,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "ad638ab8c3910ec3bbb92cbf",
+    "class": "转弯",
+    "start_s": 780.0,
+    "end_s": 1590.0,
+    "confidence": 0.9997878071417068,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "617ca264f6a18dd972d4cd78",
+    "class": "速度波动",
+    "start_s": 790.0,
+    "end_s": 1020.0,
+    "confidence": 0.6425385696550657,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "dcf4e0859133fa12bcc40c53",
+    "class": "直线",
+    "start_s": 960.0,
+    "end_s": 1140.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "1e3ba87285fb092a0f521a85",
+    "class": "下降",
+    "start_s": 1050.0,
+    "end_s": 1250.0,
+    "confidence": 0.9572741750804655,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "773cc5443e413bf022635131",
+    "class": "高度波动",
+    "start_s": 1050.0,
+    "end_s": 1460.0,
+    "confidence": 0.8608614236646733,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "e64d694bb81de31c89c409fd",
+    "class": "转弯",
+    "start_s": 1060.0,
+    "end_s": 1610.0,
+    "confidence": 0.9998093699508273,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "1fe06bf57df01a5754d23f25",
+    "class": "速度波动",
+    "start_s": 1200.0,
+    "end_s": 1560.0,
+    "confidence": 0.8452366634308747,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "f5413e99fb15a89240f0049f",
+    "class": "直线",
+    "start_s": 1260.0,
+    "end_s": 1410.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "d8089cfd4d7ad91307ec55ea",
+    "class": "直线",
+    "start_s": 1490.0,
+    "end_s": 1590.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   }
+  ]
+ },
+ {
+  "case_id": "seg_000028",
+  "option": "C",
+  "p26_option": null,
+  "supports": 5,
+  "assertions": [
+   {
+    "kind": "event",
+    "label": "accel",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "c592e6ed3e4313a4e155e641"
+    ]
+   },
+   {
+    "kind": "event",
+    "label": "steady",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "467f8d5ca1be0fde9cbd4f40"
+    ]
+   },
+   {
+    "kind": "event",
+    "label": "decel",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "7a57b5d473cdbb21caffef22"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_nonoverlapping_allocation",
+    "window_s": null,
+    "evidence_ids": [
+     "467f8d5ca1be0fde9cbd4f40",
+     "c592e6ed3e4313a4e155e641"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_nonoverlapping_allocation",
+    "window_s": null,
+    "evidence_ids": [
+     "467f8d5ca1be0fde9cbd4f40",
+     "7a57b5d473cdbb21caffef22"
+    ]
+   }
+  ],
+  "events": [
+   {
+    "event_id": "c592e6ed3e4313a4e155e641",
+    "class": "加速",
+    "start_s": 0.0,
+    "end_s": 990.0,
+    "confidence": null,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "436306fa017335ff60a9a958",
+    "class": "巡航",
+    "start_s": 0.0,
+    "end_s": 1360.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "3b04d847cbc1e86337c21a76",
+    "class": "直线",
+    "start_s": 0.0,
+    "end_s": 1360.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "d688ccd03f4e91b0ce1b2209",
+    "class": "停放",
+    "start_s": 0.0,
+    "end_s": 2990.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "467f8d5ca1be0fde9cbd4f40",
+    "class": "匀速",
+    "start_s": 0.0,
+    "end_s": 2990.0,
+    "confidence": 0.9982156077687557,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "ac1c98282b61dbd2535affdd",
+    "class": "平高",
+    "start_s": 0.0,
+    "end_s": 2990.0,
+    "confidence": 0.9999994124087946,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "40e5b3aaea43eeafbac17adb",
+    "class": "接地",
+    "start_s": 0.0,
+    "end_s": 2990.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "59fa9f322f788181b2c1fc77",
+    "class": "滑行",
+    "start_s": 0.0,
+    "end_s": 2990.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "dbe44450214a680fd88fe965",
+    "class": "起飞",
+    "start_s": 0.0,
+    "end_s": 2990.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "aa1a002a28626dff8177b0b4",
+    "class": "高度保持",
+    "start_s": 0.0,
+    "end_s": 2990.0,
+    "confidence": 0.9999994124087946,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "130708ee27d71427a73cbd27",
+    "class": "跑道形",
+    "start_s": 1000.0,
+    "end_s": 2990.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "ec32334c8e7a257ff186a27f",
+    "class": "转弯",
+    "start_s": 1350.0,
+    "end_s": 1500.0,
+    "confidence": 0.999989068561637,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "7e86b857a9ee7382e2b1c9be",
+    "class": "巡航",
+    "start_s": 1490.0,
+    "end_s": 1860.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "505de64a851ed9c581420a72",
+    "class": "直线",
+    "start_s": 1490.0,
+    "end_s": 1860.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "db76f7e39262339679660a11",
+    "class": "转弯",
+    "start_s": 1850.0,
+    "end_s": 2000.0,
+    "confidence": 0.9997459875011311,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "e5c860c75104bd6ee5e62924",
+    "class": "巡航",
+    "start_s": 1980.0,
+    "end_s": 2960.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "718ba959c12f5c9932468f41",
+    "class": "直线",
+    "start_s": 1980.0,
+    "end_s": 2990.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "7a57b5d473cdbb21caffef22",
+    "class": "减速",
+    "start_s": 2000.0,
+    "end_s": 2990.0,
+    "confidence": null,
+    "status": "confirmed",
+    "subtype": ""
+   }
+  ]
+ },
+ {
+  "case_id": "seg_000033",
+  "option": "D",
+  "p26_option": null,
+  "supports": 5,
+  "assertions": [
+   {
+    "kind": "event",
+    "label": "straight",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "21ad65467625f28c56129c53",
+     "9f0540377dabac77bfc70092"
+    ]
+   },
+   {
+    "kind": "event",
+    "label": "racetrack",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "744070591fa1b8f9f44e9313"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_phase_at_boundary",
+    "window_s": null,
+    "evidence_ids": [
+     "21ad65467625f28c56129c53"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_phase_at_boundary",
+    "window_s": null,
+    "evidence_ids": [
+     "744070591fa1b8f9f44e9313"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_coherent_stage_chain",
+    "window_s": null,
+    "evidence_ids": [
+     "21ad65467625f28c56129c53",
+     "744070591fa1b8f9f44e9313"
+    ]
+   }
+  ],
+  "events": [
+   {
+    "event_id": "b339d2d73c3d21fe91748ed2",
+    "class": "巡航",
+    "start_s": 0.0,
+    "end_s": 1340.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "21ad65467625f28c56129c53",
+    "class": "直线",
+    "start_s": 0.0,
+    "end_s": 1340.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "da7c71321fcbddb873f04655",
+    "class": "速度阶梯",
+    "start_s": 0.0,
+    "end_s": 1370.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "4c5e6870e6fefb47e95e6a24",
+    "class": "停放",
+    "start_s": 0.0,
+    "end_s": 1950.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "ce4a916cf6240430d75edfdb",
+    "class": "匀速",
+    "start_s": 0.0,
+    "end_s": 1950.0,
+    "confidence": 0.996951940397837,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "ef7a4d519dfb0bfcc5478289",
+    "class": "平高",
+    "start_s": 0.0,
+    "end_s": 1950.0,
+    "confidence": 0.9999933268113604,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "b893346713c08f84dc8b4244",
+    "class": "接地",
+    "start_s": 0.0,
+    "end_s": 1950.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "25e2ce2397abb88c51d57b20",
+    "class": "滑行",
+    "start_s": 0.0,
+    "end_s": 1950.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "95c4bc6867efd30ad828869f",
+    "class": "起飞",
+    "start_s": 0.0,
+    "end_s": 1950.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "d8007fbc73ff5a38a9fea775",
+    "class": "高度保持",
+    "start_s": 0.0,
+    "end_s": 1950.0,
+    "confidence": 0.9999933268113604,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "76d840e1c20bc23bebfdf6d2",
+    "class": "速度波动",
+    "start_s": 790.0,
+    "end_s": 880.0,
+    "confidence": 0.5515327466134866,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "01e052ff09ffb66ec1b80392",
+    "class": "转弯",
+    "start_s": 950.0,
+    "end_s": 1000.0,
+    "confidence": 0.9990369298934602,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "744070591fa1b8f9f44e9313",
+    "class": "跑道形",
+    "start_s": 980.0,
+    "end_s": 1940.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "8e06562d356ad30dd60ca3c1",
+    "class": "转弯",
+    "start_s": 1320.0,
+    "end_s": 1470.0,
+    "confidence": 0.9999198085215112,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "5e3781d853397979986e6b69",
+    "class": "高度波动",
+    "start_s": 1400.0,
+    "end_s": 1650.0,
+    "confidence": 0.8020429742128408,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "4db6265dff38e4285542e0f1",
+    "class": "巡航",
+    "start_s": 1460.0,
+    "end_s": 1820.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "9f0540377dabac77bfc70092",
+    "class": "直线",
+    "start_s": 1460.0,
+    "end_s": 1820.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "d1bf6d925f2b813e64998525",
+    "class": "转弯",
+    "start_s": 1820.0,
+    "end_s": 1950.0,
+    "confidence": 0.9999357044349694,
+    "status": "confirmed",
+    "subtype": ""
+   }
+  ]
+ },
+ {
+  "case_id": "seg_000037",
+  "option": "A",
+  "p26_option": null,
+  "supports": 5,
+  "assertions": [
+   {
+    "kind": "event",
+    "label": "steady",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "41753cc5e85f137baf67c245"
+    ]
+   },
+   {
+    "kind": "event",
+    "label": "decel",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "4e386dc18ec3ad63e36db92d"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_phase_at_boundary",
+    "window_s": null,
+    "evidence_ids": [
+     "41753cc5e85f137baf67c245"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_phase_at_boundary",
+    "window_s": null,
+    "evidence_ids": [
+     "4e386dc18ec3ad63e36db92d"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_nonoverlapping_allocation",
+    "window_s": null,
+    "evidence_ids": [
+     "41753cc5e85f137baf67c245",
+     "4e386dc18ec3ad63e36db92d"
+    ]
+   }
+  ],
+  "events": [
+   {
+    "event_id": "6952e3bf9227aac4a06faa8e",
+    "class": "转弯",
+    "start_s": 0.0,
+    "end_s": 620.0,
+    "confidence": 0.9999930447450882,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "6cee5246d6b6405a6bb7f0a5",
+    "class": "八字",
+    "start_s": 0.0,
+    "end_s": 860.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "6e3f72e2edb2396ba4b980f5",
+    "class": "停放",
+    "start_s": 0.0,
+    "end_s": 1750.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "41753cc5e85f137baf67c245",
+    "class": "匀速",
+    "start_s": 0.0,
+    "end_s": 1750.0,
+    "confidence": 0.997122410043902,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "e8064f6b1d478586001f0859",
+    "class": "平高",
+    "start_s": 0.0,
+    "end_s": 1750.0,
+    "confidence": 0.9999988766337193,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "33705603c3d7a8d0e6297ff6",
+    "class": "接地",
+    "start_s": 0.0,
+    "end_s": 1750.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "ada646545fe441e6087d3809",
+    "class": "滑行",
+    "start_s": 0.0,
+    "end_s": 1750.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "493405f56fa0e34c2142f5d1",
+    "class": "起飞",
+    "start_s": 0.0,
+    "end_s": 1750.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "818fed197143109dc7f9624c",
+    "class": "高度保持",
+    "start_s": 0.0,
+    "end_s": 1750.0,
+    "confidence": 0.9999988766337193,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "8396d1b4d2400bc764e31015",
+    "class": "巡航",
+    "start_s": 170.0,
+    "end_s": 240.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "10e82bef389821d8ec58d0f0",
+    "class": "直线",
+    "start_s": 170.0,
+    "end_s": 240.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "a9ffb70d998f6ad42e3b1d79",
+    "class": "转弯",
+    "start_s": 210.0,
+    "end_s": 420.0,
+    "confidence": 0.99999891379506,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "dbb47da2272648d1f9c5023f",
+    "class": "高度波动",
+    "start_s": 300.0,
+    "end_s": 600.0,
+    "confidence": 0.9340017821498108,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "8ce68969767178d69b7be92d",
+    "class": "巡航",
+    "start_s": 390.0,
+    "end_s": 460.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "2150eee65ee68fa044ee1c7b",
+    "class": "直线",
+    "start_s": 390.0,
+    "end_s": 460.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "6e6ecca2eef57bec8ee09362",
+    "class": "转弯",
+    "start_s": 440.0,
+    "end_s": 630.0,
+    "confidence": 0.99999891379506,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "c0aa187e4f4799a7dcdaa6be",
+    "class": "转弯",
+    "start_s": 600.0,
+    "end_s": 900.0,
+    "confidence": 0.9999915291412907,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "c677172adc4a379ebec8954a",
+    "class": "巡航",
+    "start_s": 610.0,
+    "end_s": 680.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "4b056757463f0a870d59f5b1",
+    "class": "直线",
+    "start_s": 610.0,
+    "end_s": 680.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "19a2ae4fb50799d3b2de4cc3",
+    "class": "高度波动",
+    "start_s": 790.0,
+    "end_s": 1050.0,
+    "confidence": 0.8379007071618917,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "6bf75f9e94ab5539aa075b3f",
+    "class": "直线",
+    "start_s": 830.0,
+    "end_s": 1750.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "bd01f1a25b6b3eacc2c9a91f",
+    "class": "巡航",
+    "start_s": 870.0,
+    "end_s": 930.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "4e386dc18ec3ad63e36db92d",
+    "class": "减速",
+    "start_s": 880.0,
+    "end_s": 1750.0,
+    "confidence": null,
+    "status": "confirmed",
+    "subtype": ""
+   }
+  ]
+ },
+ {
+  "case_id": "seg_000038",
+  "option": "D",
+  "p26_option": null,
+  "supports": 5,
+  "assertions": [
+   {
+    "kind": "event",
+    "label": "descent",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "0a5f0155d1df978ca05c0dcc"
+    ]
+   },
+   {
+    "kind": "event",
+    "label": "climb",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "9c88725b1aa8043e03311422"
+    ]
+   },
+   {
+    "kind": "event",
+    "label": "level",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "5236bf070f50733819b92e9c"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_coherent_stage_chain",
+    "window_s": null,
+    "evidence_ids": [
+     "0a5f0155d1df978ca05c0dcc",
+     "9c88725b1aa8043e03311422"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_coherent_stage_chain",
+    "window_s": null,
+    "evidence_ids": [
+     "5236bf070f50733819b92e9c",
+     "9c88725b1aa8043e03311422"
+    ]
+   }
+  ],
+  "events": [
+   {
+    "event_id": "e2db4980c15cbdfb9d0ea10e",
+    "class": "直线",
+    "start_s": 0.0,
+    "end_s": 280.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "0a5f0155d1df978ca05c0dcc",
+    "class": "下降",
+    "start_s": 0.0,
+    "end_s": 780.0,
+    "confidence": 0.9425289514137083,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "820b5498819c2896901385d0",
+    "class": "跑道形",
+    "start_s": 0.0,
+    "end_s": 1760.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "6058013b55c9bf60f6eae221",
+    "class": "停放",
+    "start_s": 0.0,
+    "end_s": 2360.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "630f516012fcb54c7bf9dd72",
+    "class": "匀速",
+    "start_s": 0.0,
+    "end_s": 2360.0,
+    "confidence": 0.9962695274983272,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "5236bf070f50733819b92e9c",
+    "class": "平高",
+    "start_s": 0.0,
+    "end_s": 2360.0,
+    "confidence": 0.9999991935540913,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "60b4fb6d5ba741070f395564",
+    "class": "接地",
+    "start_s": 0.0,
+    "end_s": 2360.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "3ac4e0859f89a080671eccb3",
+    "class": "滑行",
+    "start_s": 0.0,
+    "end_s": 2360.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "b7fb23240cd86d53f22ab439",
+    "class": "起飞",
+    "start_s": 0.0,
+    "end_s": 2360.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "0774cd6eaf661b2f81e5f404",
+    "class": "转弯",
+    "start_s": 280.0,
+    "end_s": 400.0,
+    "confidence": 0.9998962951214672,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "5c110d196dc97ca92a8a30e0",
+    "class": "直线",
+    "start_s": 380.0,
+    "end_s": 670.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "039208419be4ee5fd23b7e8b",
+    "class": "转弯",
+    "start_s": 670.0,
+    "end_s": 770.0,
+    "confidence": 0.9998774946839397,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "92f9ea6f161075486d86b137",
+    "class": "直线",
+    "start_s": 770.0,
+    "end_s": 1600.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "9c88725b1aa8043e03311422",
+    "class": "爬升",
+    "start_s": 790.0,
+    "end_s": 1570.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "ba1c06c2f4993fa90af97eb5",
+    "class": "转弯",
+    "start_s": 1550.0,
+    "end_s": 1750.0,
+    "confidence": 0.9999900911071131,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "a70d0e3b2fb37463c45414c4",
+    "class": "八字",
+    "start_s": 1570.0,
+    "end_s": 2350.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "7dbe18fbcb6b796265f402b5",
+    "class": "高度波动",
+    "start_s": 1660.0,
+    "end_s": 1740.0,
+    "confidence": 0.8142111323542051,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "6bd8b8df537fb1979269dacd",
+    "class": "巡航",
+    "start_s": 1730.0,
+    "end_s": 1800.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "7ee6f094145c61e16931a67b",
+    "class": "直线",
+    "start_s": 1730.0,
+    "end_s": 1800.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "5e8d831fc71a6567e99ba97d",
+    "class": "转弯",
+    "start_s": 1770.0,
+    "end_s": 1950.0,
+    "confidence": 0.9999686903964498,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "b9ab16b1e7d35ecc6d844f4f",
+    "class": "高度波动",
+    "start_s": 1790.0,
+    "end_s": 2130.0,
+    "confidence": 0.9132764862297873,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "3a6e44c97ddf28c237423bb2",
+    "class": "速度波动",
+    "start_s": 1810.0,
+    "end_s": 1960.0,
+    "confidence": 0.5000172266736559,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "a2f169288c2a575b5aa8b3ef",
+    "class": "巡航",
+    "start_s": 1930.0,
+    "end_s": 1990.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "fe34cf1af3fbbe1a3dc6f890",
+    "class": "直线",
+    "start_s": 1930.0,
+    "end_s": 1990.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "11629d1dbff391c5a172f4f5",
+    "class": "转弯",
+    "start_s": 1970.0,
+    "end_s": 2250.0,
+    "confidence": 0.9999962138842461,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "49c617efc1632c7994f12968",
+    "class": "转弯",
+    "start_s": 2060.0,
+    "end_s": 2350.0,
+    "confidence": 0.9999552257706237,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "9cf3895c3b7ceb557c57c1b4",
+    "class": "巡航",
+    "start_s": 2120.0,
+    "end_s": 2190.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "bb98cf80bce32a52c2685c4b",
+    "class": "直线",
+    "start_s": 2120.0,
+    "end_s": 2190.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "c89dfae6fba898311baf64ee",
+    "class": "速度波动",
+    "start_s": 2270.0,
+    "end_s": 2340.0,
+    "confidence": 0.6480833935575077,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "1a2bf08e00a4a8b63afd2a79",
+    "class": "高度波动",
+    "start_s": 2270.0,
+    "end_s": 2360.0,
+    "confidence": 0.7107037743991941,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "a43893362d663bf1110aff31",
+    "class": "直线",
+    "start_s": 2320.0,
+    "end_s": 2360.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   }
+  ]
+ },
+ {
+  "case_id": "seg_000042",
+  "option": "B",
+  "p26_option": null,
+  "supports": 5,
+  "assertions": [
+   {
+    "kind": "event",
+    "label": "decel",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "772602ac5ead91cd061cd2d6"
+    ]
+   },
+   {
+    "kind": "event",
+    "label": "steady",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "0bc805fad3b73a404dfa6b05",
+     "0ed4d489a96a40a2aa15e320",
+     "1fe61610beb2e3f263ce707b",
+     "20baae31476127fc1b3f1dc1",
+     "2f7d7c83fa3ad134bfeb9a2a",
+     "45e1e6d8aa5862f25d8d8f16",
+     "7269afdea4bf8e32787d8924",
+     "b4f08a42eafacdf263aa2910",
+     "b6b61ff4ac65dcebe4e6abd4",
+     "d0e806515b16106ce289b00f",
+     "dc14ad1d160d9f2c883e2838"
+    ]
+   },
+   {
+    "kind": "event",
+    "label": "accel",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "b35a8bd9a3265ed9aa93aca3"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_coherent_stage_chain",
+    "window_s": null,
+    "evidence_ids": [
+     "7269afdea4bf8e32787d8924",
+     "772602ac5ead91cd061cd2d6"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_coherent_stage_chain",
+    "window_s": null,
+    "evidence_ids": [
+     "7269afdea4bf8e32787d8924",
+     "b35a8bd9a3265ed9aa93aca3"
+    ]
+   }
+  ],
+  "events": [
+   {
+    "event_id": "59781c88fb1abe4303f88aed",
+    "class": "停放",
+    "start_s": 0.0,
+    "end_s": 16125.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "1041413a9e029a3e9939be8d",
+    "class": "接地",
+    "start_s": 0.0,
+    "end_s": 16125.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "ef1d6c5982cacb68e73c63bf",
+    "class": "滑行",
+    "start_s": 0.0,
+    "end_s": 16125.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "3ab8b85cd6b426dd41c08b68",
+    "class": "起飞",
+    "start_s": 0.0,
+    "end_s": 16125.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "56281085d88beeae778aca2f",
+    "class": "直线",
+    "start_s": 238.0,
+    "end_s": 977.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "e060bacf49b1837e5ef80987",
+    "class": "爬升",
+    "start_s": 357.0,
+    "end_s": 405.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "fc7fce53b558217a74776e33",
+    "class": "高度波动",
+    "start_s": 381.0,
+    "end_s": 595.0,
+    "confidence": 0.8282534903081052,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "1d79de3d33b9299753bc9022",
+    "class": "巡航",
+    "start_s": 405.0,
+    "end_s": 500.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "b4f08a42eafacdf263aa2910",
+    "class": "匀速",
+    "start_s": 405.0,
+    "end_s": 977.0,
+    "confidence": 0.8954808217698358,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "a6e796b63187b5e00254d3e4",
+    "class": "平高",
+    "start_s": 405.0,
+    "end_s": 977.0,
+    "confidence": 0.9999944330496922,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "45e1e6d8aa5862f25d8d8f16",
+    "class": "匀速",
+    "start_s": 1048.0,
+    "end_s": 1358.0,
+    "confidence": 0.9308465960630634,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "4d03ec00e00aad48ecbe2346",
+    "class": "巡航",
+    "start_s": 1048.0,
+    "end_s": 1358.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "8b3ac9bd557c43f0e7783788",
+    "class": "平高",
+    "start_s": 1048.0,
+    "end_s": 1358.0,
+    "confidence": 0.9999762792023582,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "a77ee5bb2032deef5f784de3",
+    "class": "直线",
+    "start_s": 1048.0,
+    "end_s": 1358.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "f17e0bc7ebeac6c82f07c0aa",
+    "class": "高度波动",
+    "start_s": 1119.0,
+    "end_s": 1334.0,
+    "confidence": 0.7043635961042234,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "3450e56df6cc879099f50783",
+    "class": "直线",
+    "start_s": 1453.0,
+    "end_s": 1643.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "5cdbe40ee14e7257105d122b",
+    "class": "转弯",
+    "start_s": 1453.0,
+    "end_s": 1977.0,
+    "confidence": 0.999996006850604,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "fc2f1d0f8b8b379aea503366",
+    "class": "平高",
+    "start_s": 1453.0,
+    "end_s": 2477.0,
+    "confidence": 0.999996209147648,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "098d1383fe9464f171328649",
+    "class": "匀速",
+    "start_s": 1667.0,
+    "end_s": 1858.0,
+    "confidence": 0.953211707909379,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "f7ea8f7e075c5e265d0624f7",
+    "class": "直线",
+    "start_s": 1786.0,
+    "end_s": 2477.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "aca0abdd8155363f7f1fcadc",
+    "class": "匀速",
+    "start_s": 1977.0,
+    "end_s": 2120.0,
+    "confidence": 0.9282723038735466,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "a369a1dd30856195dd4d8b35",
+    "class": "巡航",
+    "start_s": 1977.0,
+    "end_s": 2263.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "73b92b9f859b63a5cebece66",
+    "class": "巡航",
+    "start_s": 2406.0,
+    "end_s": 2477.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "13ced8a261944cfc3be1461b",
+    "class": "平高",
+    "start_s": 2596.0,
+    "end_s": 2858.0,
+    "confidence": 0.9999544095906499,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "7fe40b10b49fbb9e98102b33",
+    "class": "直线",
+    "start_s": 2620.0,
+    "end_s": 2858.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "27973d112cd5b32f093f0e88",
+    "class": "巡航",
+    "start_s": 2787.0,
+    "end_s": 2858.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "f9802deb347132415540f40d",
+    "class": "直线",
+    "start_s": 2930.0,
+    "end_s": 3263.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "55fbc118c45329d05f5cbc9f",
+    "class": "平高",
+    "start_s": 2930.0,
+    "end_s": 3406.0,
+    "confidence": 0.9999980616975592,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "27185693ad52a24659342110",
+    "class": "匀速",
+    "start_s": 3001.0,
+    "end_s": 3168.0,
+    "confidence": 0.9401025228369267,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "a61e95ed37ff1ed8f65b4ae8",
+    "class": "巡航",
+    "start_s": 3001.0,
+    "end_s": 3192.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "7e26e9724e812491ce6da434",
+    "class": "直线",
+    "start_s": 3358.0,
+    "end_s": 3406.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "4e4a3c0b2394506e66bbb5b0",
+    "class": "转弯",
+    "start_s": 3668.0,
+    "end_s": 3763.0,
+    "confidence": 0.9949458269458297,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "8f05e9fd748ccf6f0702b629",
+    "class": "平高",
+    "start_s": 3668.0,
+    "end_s": 4049.0,
+    "confidence": 0.9999738365188359,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "e3ffd1f481d00976e6f71432",
+    "class": "直线",
+    "start_s": 3668.0,
+    "end_s": 4049.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "da0ec3eb3ecd9a732d403e1f",
+    "class": "巡航",
+    "start_s": 3716.0,
+    "end_s": 3835.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "54e346211378ba64608a4080",
+    "class": "匀速",
+    "start_s": 3763.0,
+    "end_s": 4049.0,
+    "confidence": 0.9037446247561427,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "b78d81b2ecbcc84bae0a20d8",
+    "class": "巡航",
+    "start_s": 4192.0,
+    "end_s": 4263.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "dbcb3380e98e2f4aaf4dd1ff",
+    "class": "平高",
+    "start_s": 4192.0,
+    "end_s": 4263.0,
+    "confidence": null,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "780c918576d28722038cfd7f",
+    "class": "直线",
+    "start_s": 4192.0,
+    "end_s": 4263.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "463f4797c8350c23c3391301",
+    "class": "巡航",
+    "start_s": 4359.0,
+    "end_s": 4430.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "83f6533f8b61a13fc467489b",
+    "class": "匀速",
+    "start_s": 4359.0,
+    "end_s": 4621.0,
+    "confidence": 0.920458177288974,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "1b894d3ac2b9dbdc5c91821f",
+    "class": "平高",
+    "start_s": 4359.0,
+    "end_s": 4621.0,
+    "confidence": 0.9999970309126125,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "f11ffa429f95735b00d93605",
+    "class": "直线",
+    "start_s": 4359.0,
+    "end_s": 4621.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "97f1a02f19958e7c924d9683",
+    "class": "巡航",
+    "start_s": 4549.0,
+    "end_s": 4621.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "20baae31476127fc1b3f1dc1",
+    "class": "匀速",
+    "start_s": 4692.0,
+    "end_s": 4978.0,
+    "confidence": 0.9260035665508438,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "5bf00bf750617010e625dd02",
+    "class": "巡航",
+    "start_s": 4692.0,
+    "end_s": 4978.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "41bccbdb09506d96c13c8837",
+    "class": "平高",
+    "start_s": 4692.0,
+    "end_s": 4978.0,
+    "confidence": 0.9999967144014916,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "596d21f64be4a136b013aeb9",
+    "class": "直线",
+    "start_s": 4692.0,
+    "end_s": 4978.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "9d39fb6f78e7a0dd83de1b30",
+    "class": "高度波动",
+    "start_s": 4740.0,
+    "end_s": 4930.0,
+    "confidence": 0.6759103964404822,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "54bbd0b98df16753874a94df",
+    "class": "平高",
+    "start_s": 5240.0,
+    "end_s": 5478.0,
+    "confidence": 0.9999986603410843,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "aa7e3244cfc10b9a366f9b63",
+    "class": "直线",
+    "start_s": 5240.0,
+    "end_s": 5478.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "713afa7db7bc53384911130f",
+    "class": "转弯",
+    "start_s": 5240.0,
+    "end_s": 5478.0,
+    "confidence": 0.9999929228627286,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "446c7d0c813a4dc66070a65f",
+    "class": "匀速",
+    "start_s": 5264.0,
+    "end_s": 5478.0,
+    "confidence": 0.9451878946372293,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "0d4d550a81670227b2427e24",
+    "class": "转弯",
+    "start_s": 5550.0,
+    "end_s": 5621.0,
+    "confidence": 0.999985782085359,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "9cb774894a3bd7b67a20faec",
+    "class": "平高",
+    "start_s": 5550.0,
+    "end_s": 5835.0,
+    "confidence": 0.9999913058384627,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "80abdcb51e913be6322c1962",
+    "class": "直线",
+    "start_s": 5550.0,
+    "end_s": 5835.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "217575f7250f53ffadf9f8ab",
+    "class": "平高",
+    "start_s": 5907.0,
+    "end_s": 5955.0,
+    "confidence": null,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "44630e59181234cd3a283e1a",
+    "class": "直线",
+    "start_s": 5907.0,
+    "end_s": 5955.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "645b5c331075a2e517b79584",
+    "class": "平高",
+    "start_s": 6574.0,
+    "end_s": 6764.0,
+    "confidence": 0.9999415635256261,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "e866304f4aa76d31913cfa6e",
+    "class": "直线",
+    "start_s": 6574.0,
+    "end_s": 6764.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "0581185d9fab007b26b34929",
+    "class": "巡航",
+    "start_s": 6693.0,
+    "end_s": 6764.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "a396183dd64f2a454c50760d",
+    "class": "巡航",
+    "start_s": 6836.0,
+    "end_s": 6979.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "2f7d7c83fa3ad134bfeb9a2a",
+    "class": "匀速",
+    "start_s": 6836.0,
+    "end_s": 7026.0,
+    "confidence": 0.9613482133089547,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "91d12462552c0fa3780df4d8",
+    "class": "直线",
+    "start_s": 6836.0,
+    "end_s": 7026.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "44c63e24872b355eab40e689",
+    "class": "平高",
+    "start_s": 6836.0,
+    "end_s": 7765.0,
+    "confidence": 0.9999959838213138,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "2998965f89a402d6c8161a94",
+    "class": "转弯",
+    "start_s": 6979.0,
+    "end_s": 7479.0,
+    "confidence": 0.9999503348396698,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "fadc27a8c0651e738f272b81",
+    "class": "直线",
+    "start_s": 7193.0,
+    "end_s": 9170.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "08388e77c415761722b5b1d7",
+    "class": "巡航",
+    "start_s": 7407.0,
+    "end_s": 7479.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "1f4a9f01b25d21a41935a242",
+    "class": "匀速",
+    "start_s": 7407.0,
+    "end_s": 7717.0,
+    "confidence": 0.8938358441571299,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "16b98b3f0586f0bc53df9a78",
+    "class": "高度波动",
+    "start_s": 7479.0,
+    "end_s": 7646.0,
+    "confidence": 0.6972897029121419,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "c284037a7b862c07d1630c56",
+    "class": "巡航",
+    "start_s": 7598.0,
+    "end_s": 7669.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "d8c684656a9c0f2a57583e0f",
+    "class": "平高",
+    "start_s": 7860.0,
+    "end_s": 9384.0,
+    "confidence": 0.9999982096558275,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "0ed4d489a96a40a2aa15e320",
+    "class": "匀速",
+    "start_s": 7979.0,
+    "end_s": 8789.0,
+    "confidence": 0.9167373270868764,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "91c5ff525ffd90d1f4e9f2b7",
+    "class": "巡航",
+    "start_s": 8241.0,
+    "end_s": 8527.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "5efe65c305f4d6740c5324dc",
+    "class": "巡航",
+    "start_s": 8670.0,
+    "end_s": 8741.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "dc14ad1d160d9f2c883e2838",
+    "class": "匀速",
+    "start_s": 8884.0,
+    "end_s": 9194.0,
+    "confidence": 0.9444408407913586,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "20132980c5fb089b6c67674c",
+    "class": "转弯",
+    "start_s": 8884.0,
+    "end_s": 9361.0,
+    "confidence": 0.9999953784982236,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "bf18dabdc5dd3182a37f746f",
+    "class": "下降",
+    "start_s": 9075.0,
+    "end_s": 9122.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "283c37c7837e6a196f31fbcb",
+    "class": "直线",
+    "start_s": 9242.0,
+    "end_s": 9289.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "1fe61610beb2e3f263ce707b",
+    "class": "匀速",
+    "start_s": 9551.0,
+    "end_s": 10409.0,
+    "confidence": 0.9536112482623021,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "77131e49659b32cc58621a73",
+    "class": "巡航",
+    "start_s": 9551.0,
+    "end_s": 10409.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "0fb474e3c64e1526dc0981d3",
+    "class": "平高",
+    "start_s": 9551.0,
+    "end_s": 10718.0,
+    "confidence": 0.9999966362261978,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "fbd5216f76dd1818565f70b5",
+    "class": "直线",
+    "start_s": 9551.0,
+    "end_s": 10718.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "45413eb30e5452da3277a643",
+    "class": "巡航",
+    "start_s": 10575.0,
+    "end_s": 10718.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "adc0cff89acf37ee9ed17de4",
+    "class": "转弯",
+    "start_s": 10837.0,
+    "end_s": 11218.0,
+    "confidence": 0.9996447278945373,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "7b97677f15bf1d788d20cfeb",
+    "class": "平高",
+    "start_s": 10837.0,
+    "end_s": 11361.0,
+    "confidence": 0.9999959084782848,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "f9617e6d2c332e2679bf2188",
+    "class": "直线",
+    "start_s": 10837.0,
+    "end_s": 11361.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "342745213d352c3efa56db65",
+    "class": "匀速",
+    "start_s": 10956.0,
+    "end_s": 11028.0,
+    "confidence": 0.7968541354268807,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "fee22f98287752511581b9e4",
+    "class": "巡航",
+    "start_s": 11147.0,
+    "end_s": 11218.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "0499278b87c8f02b5e2578a3",
+    "class": "匀速",
+    "start_s": 11171.0,
+    "end_s": 11361.0,
+    "confidence": 0.9052156310304883,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "5ab9c75fa8e20d397650fc78",
+    "class": "高度波动",
+    "start_s": 11195.0,
+    "end_s": 11361.0,
+    "confidence": 0.7311193723770798,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "d627c9cb0c60119ba6a26dc5",
+    "class": "匀速",
+    "start_s": 11433.0,
+    "end_s": 11647.0,
+    "confidence": 0.9233823614229323,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "cb7f21af4df7503750f4d04b",
+    "class": "巡航",
+    "start_s": 11433.0,
+    "end_s": 11647.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "a4857fbab126dd3694a9e625",
+    "class": "平高",
+    "start_s": 11433.0,
+    "end_s": 11647.0,
+    "confidence": 0.9999895065855282,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "eaaa7b6e419a6a76f813c148",
+    "class": "直线",
+    "start_s": 11433.0,
+    "end_s": 11647.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "affff1112df39a5becaed3c7",
+    "class": "巡航",
+    "start_s": 11742.0,
+    "end_s": 11909.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "b6b61ff4ac65dcebe4e6abd4",
+    "class": "匀速",
+    "start_s": 11742.0,
+    "end_s": 12409.0,
+    "confidence": 0.9316479662254247,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "409dcec121be274f66112433",
+    "class": "平高",
+    "start_s": 11742.0,
+    "end_s": 12409.0,
+    "confidence": 0.9999963110015226,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "8e648c80ce378ebe4ae8fc3a",
+    "class": "直线",
+    "start_s": 11742.0,
+    "end_s": 12409.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "a07a4f495744f6bf2d75d2ed",
+    "class": "高度波动",
+    "start_s": 11790.0,
+    "end_s": 11957.0,
+    "confidence": 0.6508327052537094,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "d0979b361077f2697c7268d4",
+    "class": "巡航",
+    "start_s": 12004.0,
+    "end_s": 12409.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "084517cbdeb235834b386deb",
+    "class": "高度波动",
+    "start_s": 12028.0,
+    "end_s": 12147.0,
+    "confidence": 0.6788764816865182,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "abfe7cb81597273ede450d55",
+    "class": "转弯",
+    "start_s": 12552.0,
+    "end_s": 13029.0,
+    "confidence": 0.9999946277187212,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "13d5256d35be5dbaff44ba3e",
+    "class": "平高",
+    "start_s": 12552.0,
+    "end_s": 13410.0,
+    "confidence": 0.9999959597769595,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "41454dbf4f2fa0cc0072aeda",
+    "class": "直线",
+    "start_s": 12552.0,
+    "end_s": 13410.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "0bc805fad3b73a404dfa6b05",
+    "class": "匀速",
+    "start_s": 12719.0,
+    "end_s": 12933.0,
+    "confidence": 0.9571417113444951,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "b15fb6b0ca68e46409a6c3e7",
+    "class": "巡航",
+    "start_s": 12981.0,
+    "end_s": 13362.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "d0e806515b16106ce289b00f",
+    "class": "匀速",
+    "start_s": 13100.0,
+    "end_s": 13362.0,
+    "confidence": 0.9327949131505491,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "1fe08898f41b8ea4ed321ffb",
+    "class": "巡航",
+    "start_s": 13481.0,
+    "end_s": 13576.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "4bcf60ec966f5ca70264c5a4",
+    "class": "平高",
+    "start_s": 13481.0,
+    "end_s": 13696.0,
+    "confidence": 0.9999976982360773,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "03ba61698942188d17f3bb9c",
+    "class": "直线",
+    "start_s": 13481.0,
+    "end_s": 13696.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "40682c49572bfbd319a33b7b",
+    "class": "平高",
+    "start_s": 13862.0,
+    "end_s": 14100.0,
+    "confidence": 0.999991005899703,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "35e53149cd07c18e6f541917",
+    "class": "直线",
+    "start_s": 13862.0,
+    "end_s": 14100.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "0ab348940a0da52fdc8f17a3",
+    "class": "匀速",
+    "start_s": 13934.0,
+    "end_s": 14053.0,
+    "confidence": 0.9269171735213055,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "533e313045ec782cac16a3eb",
+    "class": "巡航",
+    "start_s": 13934.0,
+    "end_s": 14100.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "45f9555c3715747d86547a05",
+    "class": "平高",
+    "start_s": 14291.0,
+    "end_s": 14434.0,
+    "confidence": 0.999994460133962,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "ce043e8b29514fa9f3bfd60a",
+    "class": "直线",
+    "start_s": 14291.0,
+    "end_s": 14434.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "12c020ad5a578eeaf3b510ba",
+    "class": "巡航",
+    "start_s": 14339.0,
+    "end_s": 14410.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "c8063a43d34c683f78d9e220",
+    "class": "直线",
+    "start_s": 14529.0,
+    "end_s": 14577.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "17739c81fa689bf4a48b56bb",
+    "class": "转弯",
+    "start_s": 14648.0,
+    "end_s": 14886.0,
+    "confidence": 0.9998291948203688,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "eaf645dc8c828c47e25725be",
+    "class": "平高",
+    "start_s": 14648.0,
+    "end_s": 15077.0,
+    "confidence": 0.9999982300616214,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "d954841ed5a14d1a60078d04",
+    "class": "直线",
+    "start_s": 14648.0,
+    "end_s": 15244.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "9f8207a54e92aaf365458061",
+    "class": "高度波动",
+    "start_s": 14886.0,
+    "end_s": 15244.0,
+    "confidence": 0.9677782606430181,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "c4dabab5198d1679ffd73b57",
+    "class": "巡航",
+    "start_s": 14982.0,
+    "end_s": 15101.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "772602ac5ead91cd061cd2d6",
+    "class": "减速",
+    "start_s": 15053.0,
+    "end_s": 15172.0,
+    "confidence": 0.9887892656737881,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "ecc6cadb1930c46ab1271ffd",
+    "class": "平高",
+    "start_s": 15315.0,
+    "end_s": 15363.0,
+    "confidence": null,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "03279352c57a8a2189f7a0df",
+    "class": "直线",
+    "start_s": 15315.0,
+    "end_s": 15363.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "7269afdea4bf8e32787d8924",
+    "class": "匀速",
+    "start_s": 15434.0,
+    "end_s": 15672.0,
+    "confidence": 0.9001814104887167,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "8d709130b1e94e6e622a55df",
+    "class": "平高",
+    "start_s": 15434.0,
+    "end_s": 15696.0,
+    "confidence": 0.9999495539693342,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "ee089bd3fa6f83237ef17ae3",
+    "class": "巡航",
+    "start_s": 15434.0,
+    "end_s": 15716.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "d44ba8451aa83e4b6f47823b",
+    "class": "直线",
+    "start_s": 15434.0,
+    "end_s": 15982.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "de8292a0883d974208fe9d0f",
+    "class": "速度阶梯",
+    "start_s": 15553.0,
+    "end_s": 15818.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "14172a05f10d405b4d3b1794",
+    "class": "高度波动",
+    "start_s": 15649.0,
+    "end_s": 15982.0,
+    "confidence": 0.9231207597478873,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "b35a8bd9a3265ed9aa93aca3",
+    "class": "加速",
+    "start_s": 15696.0,
+    "end_s": 15768.0,
+    "confidence": 0.7099780246825381,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "46ca10df5a8cbcddefbf6c8c",
+    "class": "下降",
+    "start_s": 15716.0,
+    "end_s": 15768.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "90d872b7200599af534f86d2",
+    "class": "平高",
+    "start_s": 15768.0,
+    "end_s": 15982.0,
+    "confidence": 0.9999980888541663,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "55bf811b034f26496b5af6ec",
+    "class": "高度保持",
+    "start_s": 15768.0,
+    "end_s": 15982.0,
+    "confidence": 0.9999980888541663,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "bca8aa0e402a1fae27638997",
+    "class": "巡航",
+    "start_s": 15863.0,
+    "end_s": 15982.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "eb75d7ae3dc03f26b8170074",
+    "class": "匀速",
+    "start_s": 15887.0,
+    "end_s": 15982.0,
+    "confidence": 0.8920302124678331,
+    "status": "confirmed",
+    "subtype": ""
+   }
+  ]
+ },
+ {
+  "case_id": "seg_000043",
+  "option": "D",
+  "p26_option": null,
+  "supports": 5,
+  "assertions": [
+   {
+    "kind": "event",
+    "label": "descent",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "4f1a2775e1c67f593eb99009"
+    ]
+   },
+   {
+    "kind": "event",
+    "label": "level",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "64b5742427d926ec8e55ae37",
+     "7a8f1c5ec34155f0a74d06f0"
+    ]
+   },
+   {
+    "kind": "event",
+    "label": "climb",
+    "verdict": "supported",
+    "reason": "observed_matching_event",
+    "window_s": null,
+    "evidence_ids": [
+     "e4a8c79043283c9d9f8b4865"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_coherent_stage_chain",
+    "window_s": null,
+    "evidence_ids": [
+     "4f1a2775e1c67f593eb99009",
+     "7a8f1c5ec34155f0a74d06f0"
+    ]
+   },
+   {
+    "kind": "order",
+    "label": null,
+    "verdict": "supported",
+    "reason": "observed_coherent_stage_chain",
+    "window_s": null,
+    "evidence_ids": [
+     "7a8f1c5ec34155f0a74d06f0",
+     "e4a8c79043283c9d9f8b4865"
+    ]
+   }
+  ],
+  "events": [
+   {
+    "event_id": "4f1a2775e1c67f593eb99009",
+    "class": "下降",
+    "start_s": 0.0,
+    "end_s": 45.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "8b77702ba16b034d82922f5e",
+    "class": "减速",
+    "start_s": 0.0,
+    "end_s": 48.0,
+    "confidence": 0.9675218222195892,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "5eff2dc1f7eb85aa1dfb912b",
+    "class": "直线",
+    "start_s": 0.0,
+    "end_s": 390.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "f2db5590b84a559bdf17ce05",
+    "class": "往返",
+    "start_s": 0.0,
+    "end_s": 3192.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": "parallel"
+   },
+   {
+    "event_id": "2059c25f79f85a7d748fda80",
+    "class": "跑道形",
+    "start_s": 0.0,
+    "end_s": 3192.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "ab350e8bc656f1479fdd92d2",
+    "class": "匀速",
+    "start_s": 0.0,
+    "end_s": 3296.0,
+    "confidence": 0.9983410340294008,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "81fee8ed6af2151627d20a6a",
+    "class": "停放",
+    "start_s": 0.0,
+    "end_s": 3382.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "bf48e64db76146fa489bbd7b",
+    "class": "接地",
+    "start_s": 0.0,
+    "end_s": 3382.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "5d2d00e54ad1a4f4f320ff94",
+    "class": "滑行",
+    "start_s": 0.0,
+    "end_s": 3382.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "76706c04e70f2c57b7d9004c",
+    "class": "起飞",
+    "start_s": 0.0,
+    "end_s": 3382.0,
+    "confidence": null,
+    "status": "unknown",
+    "subtype": null
+   },
+   {
+    "event_id": "de01e9df925433275e061bd2",
+    "class": "速度阶梯",
+    "start_s": 10.0,
+    "end_s": 3296.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "7a8f1c5ec34155f0a74d06f0",
+    "class": "平高",
+    "start_s": 45.0,
+    "end_s": 2933.0,
+    "confidence": 0.999998214397822,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "bce19259f44eb2d5bde53a41",
+    "class": "巡航",
+    "start_s": 114.0,
+    "end_s": 342.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "5c3b923870c2420121770778",
+    "class": "转弯",
+    "start_s": 370.0,
+    "end_s": 522.0,
+    "confidence": 0.9999006312707509,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "d053399fc96c8b7b62e4dc81",
+    "class": "直线",
+    "start_s": 513.0,
+    "end_s": 855.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "2bd8719b67bd1e412c95dd45",
+    "class": "巡航",
+    "start_s": 589.0,
+    "end_s": 855.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "64e7bcd5fcf8b840d43e9e43",
+    "class": "转弯",
+    "start_s": 788.0,
+    "end_s": 988.0,
+    "confidence": 0.999707652144586,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "d0f8f84f7265b9528f4852b3",
+    "class": "巡航",
+    "start_s": 978.0,
+    "end_s": 1121.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "d17435222e087603d0eac43f",
+    "class": "直线",
+    "start_s": 978.0,
+    "end_s": 1320.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "9395da335e53fee7874cef71",
+    "class": "巡航",
+    "start_s": 1168.0,
+    "end_s": 1320.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "bcd2d0c00d981cb922f65cbe",
+    "class": "转弯",
+    "start_s": 1320.0,
+    "end_s": 1472.0,
+    "confidence": 0.9998774179118759,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "58c488fa2f05f3283cbd42b9",
+    "class": "巡航",
+    "start_s": 1444.0,
+    "end_s": 1786.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "1f044cde1f9b0d72f9752239",
+    "class": "直线",
+    "start_s": 1444.0,
+    "end_s": 1796.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "329c0863748763a7a59b841b",
+    "class": "转弯",
+    "start_s": 1767.0,
+    "end_s": 1928.0,
+    "confidence": 0.9997212276889661,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "ae79ee0b5f3c4b46f87f86a6",
+    "class": "高度波动",
+    "start_s": 1834.0,
+    "end_s": 2090.0,
+    "confidence": 0.8601960599151635,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "51368949413e31d598c24010",
+    "class": "直线",
+    "start_s": 1900.0,
+    "end_s": 2252.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "732887e27d0deec6b269d3d0",
+    "class": "巡航",
+    "start_s": 2004.0,
+    "end_s": 2252.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "e9da742e9858b584902ad3c1",
+    "class": "转弯",
+    "start_s": 2252.0,
+    "end_s": 2394.0,
+    "confidence": 0.9998531112795547,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "021ae66b107f5ae3269cbb71",
+    "class": "巡航",
+    "start_s": 2366.0,
+    "end_s": 2470.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "010322f91f7bef5800e0731d",
+    "class": "直线",
+    "start_s": 2366.0,
+    "end_s": 2708.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "dd48f05787c2b573a6a22584",
+    "class": "巡航",
+    "start_s": 2546.0,
+    "end_s": 2708.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "396829dee194fd30f30abbf8",
+    "class": "转弯",
+    "start_s": 2698.0,
+    "end_s": 2850.0,
+    "confidence": 0.9998106709234568,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "5bba2bb66c8c7d70b84e59ab",
+    "class": "高度波动",
+    "start_s": 2764.0,
+    "end_s": 2878.0,
+    "confidence": 0.7542959240464279,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "e6a4f43a29bd0dc9d847170a",
+    "class": "直线",
+    "start_s": 2850.0,
+    "end_s": 3296.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "30043acb0783712eb95336ca",
+    "class": "巡航",
+    "start_s": 2869.0,
+    "end_s": 2933.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "0bdc2bb41e15ca1c6e994af9",
+    "class": "加速",
+    "start_s": 2898.0,
+    "end_s": 2983.0,
+    "confidence": 0.9689745158685095,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "e4a8c79043283c9d9f8b4865",
+    "class": "爬升",
+    "start_s": 2926.0,
+    "end_s": 3012.0,
+    "confidence": 0.952429662774878,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "4dc74636047cf25a0b20d676",
+    "class": "巡航",
+    "start_s": 3002.0,
+    "end_s": 3268.0,
+    "confidence": 1.0,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "64b5742427d926ec8e55ae37",
+    "class": "平高",
+    "start_s": 3002.0,
+    "end_s": 3296.0,
+    "confidence": 0.9996184115367115,
+    "status": "confirmed",
+    "subtype": ""
+   },
+   {
+    "event_id": "9c8986bd43c8dc8ab2e7b23c",
+    "class": "转弯",
+    "start_s": 3167.0,
+    "end_s": 3287.0,
+    "confidence": 0.9992805026818743,
+    "status": "confirmed",
+    "subtype": ""
+   }
+  ]
+ }
+]

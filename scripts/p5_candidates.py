@@ -56,7 +56,7 @@ def prepare(question, graph):
     return Case(question, graph, clips, events, regions, relations, tuple(layers), bounds, floor)
 
 
-def _chain(series, choices, rules, clips, facts_cache):
+def _chain(series, choices, rules, clips, facts_cache, *, relation_check=check_relation):
     if any(not spans for spans in choices.values()):
         return None
     keys = sorted(choices, key=lambda k: (len(choices[k]), k))
@@ -69,7 +69,7 @@ def _chain(series, choices, rules, clips, facts_cache):
         key = keys[index]
         for span in choices[key]:
             found[key] = span
-            if all(not ids <= found.keys() or check_relation(rel, found, series, clips, facts_cache)
+            if all(not ids <= found.keys() or relation_check(rel, found, series, clips, facts_cache)
                    for ids, rel in by_key[key]) and visit(index + 1):
                 return True
         found.pop(key, None)

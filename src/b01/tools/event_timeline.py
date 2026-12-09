@@ -13,6 +13,7 @@ STRONG_CONFIDENCE = 0.8
 HEIGHT_PHASES = frozenset({"height_hold", "height_up", "height_down", "height_stair_up",
     "height_stair_down", "height_fluctuation", "enroute_climb", "enroute_descent"})
 SPEED_PHASES = frozenset({"accelerate", "decelerate", "speed_hold", "speed_fluctuation"})
+TIMELINE_NAMES = {**PHASE_NAMES, "straight_level": "有直线证据的平飞", "out_and_back": "往返巡航"}
 
 
 def fields_for(label):
@@ -20,7 +21,7 @@ def fields_for(label):
         return ("height",)
     if label in SPEED_PHASES:
         return ("speed",)
-    if label in SHAPES:
+    if label in SHAPES or label == "out_and_back":
         return ("xy",)
     return ("xy", "height", "speed")
 
@@ -41,7 +42,7 @@ class PhaseEvent:
     onset_bracket: Span | None
 
     def as_dict(self):
-        return {**asdict(self), "phase": PHASE_NAMES[self.label],
+        return {**asdict(self), "phase": TIMELINE_NAMES[self.label],
                 "confidence_level": ("high" if self.confidence >= STRONG_CONFIDENCE else "low")}
 
 
@@ -51,7 +52,7 @@ class EventTimeline:
         self._observed: dict[tuple, tuple[Span, ...]] = {}
         source = detect_events(track) if baseline is None else baseline
         self.by_label = {}
-        for label in PHASE_NAMES:
+        for label in TIMELINE_NAMES:
             original = [(span, "events.py") for span in source.get(label, ())]
             supplement = [(span, "coverage_recovery") for span in (additions or {}).get(label, ())]
             self.by_label[label] = tuple(sorted((self._event(label, span, producer)
@@ -81,7 +82,7 @@ class EventTimeline:
         samples = [p for p in self.track.samples[first:last]
                    if all(getattr(p, key) is not None for key in fields)]
         intervals = tuple(part for observed in self.observed(fields) if (part := observed.intersection(span)))
-        quality = min(len(samples) / (9 if label in SHAPES else 4), 1.0)
+        quality = min(len(samples) / (9 if label in SHAPES or label == "out_and_back" else 4), 1.0)
         confidence = self.coverage(span, fields) * quality
         onset = None
         if 0 < first < len(self.track.times) and self.track.times[first] - self.track.times[first-1] <= self.track.max_gap:

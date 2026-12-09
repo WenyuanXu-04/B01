@@ -8,7 +8,7 @@ from math import asin, atan2, cos, degrees, radians, sin, sqrt
 from statistics import median
 from typing import TYPE_CHECKING
 
-from .geometry import prepare_polygon
+from .geometry import PointLocation, prepare_polygon
 
 if TYPE_CHECKING:
     from b01.data.schemas import Region, Trajectory
@@ -226,50 +226,54 @@ class RegionClip:
         self.bounds = min(xs), min(ys), max(xs), max(ys)
 
     def contains(self, xy) -> bool:
+        return self.location(xy) == PointLocation.INSIDE
+
+    def location(self, xy) -> PointLocation:
         x, y = xy
         left, bottom, right, top = self.bounds
         if not left <= x <= right or not bottom <= y <= top:
-            return False
+            return PointLocation.OUTSIDE
         inside = False
         for (ax, ay), (bx, by) in self.edges:
             if min(ax, bx) - 1e-10 <= x <= max(ax, bx) + 1e-10 and min(ay, by) - 1e-10 <= y <= max(ay, by) + 1e-10:
                 if abs(_cross(bx - ax, by - ay, x - ax, y - ay)) <= 1e-12:
-                    return False
+                    return PointLocation.BOUNDARY
             if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay):
                 inside = not inside
-        return inside
+        return PointLocation.INSIDE if inside else PointLocation.OUTSIDE
 
     def visits(self, track: TrackSeries) -> tuple[Span, ...]:
-        spans = []
+        return merge_spans(span for a, b in pairwise(track.samples)
+                           if a.xy is not None and b.xy is not None and b.t - a.t <= track.max_gap
+                           for span in self._clip_leg(a, b))
+
+    def _clip_leg(self, a: Sample, b: Sample):
+        """Intersections of one supported linear leg, mapped to the original time axis."""
         left, bottom, right, top = self.bounds
-        for a, b in pairwise(track.samples):
-            if a.xy is None or b.xy is None or b.t - a.t > track.max_gap:
+        x, y = a.xy
+        bx, by = b.xy
+        if max(x, bx) < left or min(x, bx) > right or max(y, by) < bottom or min(y, by) > top:
+            return
+        dx, dy = bx - x, by - y
+        cuts = {0.0, 1.0}
+        for (ex, ey), (fx, fy) in self.edges:
+            ux, uy = fx - ex, fy - ey
+            divisor = _cross(dx, dy, ux, uy)
+            if abs(divisor) < 1e-15:
+                # Along a boundary, add the ends of the collinear edge before testing interiors.
+                if abs(_cross(ex - x, ey - y, dx, dy)) < 1e-15 and (dx or dy):
+                    values = ((ex - x) / dx, (fx - x) / dx) if abs(dx) >= abs(dy) else (
+                        (ey - y) / dy, (fy - y) / dy)
+                    cuts.update(v for v in values if 0 < v < 1)
                 continue
-            x, y = a.xy
-            bx, by = b.xy
-            if max(x, bx) < left or min(x, bx) > right or max(y, by) < bottom or min(y, by) > top:
-                continue
-            dx, dy = bx - x, by - y
-            cuts = {0.0, 1.0}
-            for (ex, ey), (fx, fy) in self.edges:
-                ux, uy = fx - ex, fy - ey
-                divisor = _cross(dx, dy, ux, uy)
-                if abs(divisor) < 1e-15:
-                    # Along a boundary, add the ends of the collinear edge before testing interiors.
-                    if abs(_cross(ex - x, ey - y, dx, dy)) < 1e-15 and (dx or dy):
-                        values = ((ex - x) / dx, (fx - x) / dx) if abs(dx) >= abs(dy) else (
-                            (ey - y) / dy, (fy - y) / dy)
-                        cuts.update(v for v in values if 0 < v < 1)
-                    continue
-                t = _cross(ex - x, ey - y, ux, uy) / divisor
-                edge = _cross(ex - x, ey - y, dx, dy) / divisor
-                if 0 < t < 1 and -_EPS <= edge <= 1 + _EPS:
-                    cuts.add(t)
-            for p, q in pairwise(sorted(cuts)):
-                mid = (p + q) / 2
-                if self.contains((x + mid * dx, y + mid * dy)):
-                    spans.append(Span(a.t + p * (b.t - a.t), a.t + q * (b.t - a.t)))
-        return merge_spans(spans)
+            t = _cross(ex - x, ey - y, ux, uy) / divisor
+            edge = _cross(ex - x, ey - y, dx, dy) / divisor
+            if 0 < t < 1 and -_EPS <= edge <= 1 + _EPS:
+                cuts.add(t)
+        for p, q in pairwise(sorted(cuts)):
+            mid = (p + q) / 2
+            if self.contains((x + mid * dx, y + mid * dy)):
+                yield Span(a.t + p * (b.t - a.t), a.t + q * (b.t - a.t))
 
     def crossing_bracket(self, track: TrackSeries, time: float, entering: bool) -> Span | None:
         index = bisect_left(track.times, time)

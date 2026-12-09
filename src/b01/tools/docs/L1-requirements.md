@@ -65,8 +65,8 @@
 | REQ-28 | ACTIVE | [src/b01/tools/temporal.py](../temporal.py) | TC-28；[tests/test_geometry.py](../../../../tests/test_geometry.py) | 时间合成测试及真实偏移兼容性检查通过；见 docs/spacetime_tools.md |
 | REQ-29 | ACTIVE | [src/b01/tools/geometry.py](../geometry.py) | TC-29；[tests/test_geometry.py](../../../../tests/test_geometry.py) | 独立几何合成测试和实际区域形状兼容性通过；不等于题目求解 |
 | REQ-30 | ACTIVE | [src/b01/tools/geometry.py](../geometry.py)、[scripts/check_spacetime.py](../../../../scripts/check_spacetime.py) | TC-30；[tests/test_geometry.py](../../../../tests/test_geometry.py) | 现有工具只报告观测事实；无正式任务语义评测 |
-| REQ-49 | ACTIVE | [运动学](../kinematics.py)、[事件诊断](../events.py) | TC-49；[合成测试](../../../../tests/test_p1_facts.py) | P1 CPU 证据，不含正式语义得分 |
-| REQ-50 | ACTIVE | [阶段时间轴](../event_timeline.py)、[P2 阶段核验](../../../../scripts/p2_assertions.py) | TC-50；[合成测试](../../../../tests/test_p2_timeline.py) | P2 阶段及召回诊断 |
+| REQ-49 | ACTIVE | [运动学](../kinematics.py)、[事件诊断](../events.py)、[区域区间](../region_intervals.py) | TC-49；[合成测试](../../../../tests/test_p1_facts.py)、[区域区间正反例](../../../../tests/test_p13_regions.py) | P13 交点、缺一个采样位、起点区内和边界策略 |
+| REQ-50 | ACTIVE | [阶段时间轴](../event_timeline.py)、[P2 阶段核验](../../../../scripts/p2_assertions.py)、[P10 阶段补证](../../../../scripts/p10_phases.py) | TC-50、[合成测试](../../../../tests/test_p2_timeline.py) | P2 阶段及召回诊断，P10 往返证据、逆序和采样缺口 |
 
 ## 迁移与维护边界
 

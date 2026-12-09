@@ -35,6 +35,28 @@
 | REQ-19 | ACTIVE | [tests/test_data_contract.py](../test_data_contract.py)、[tests/test_geometry.py](../test_geometry.py) | TC-19；[tests/test_data_contract.py](../test_data_contract.py)、[tests/test_geometry.py](../test_geometry.py) | 本机与服务器既有测试通过，数量和范围见 PROJECT_CONTEXT |
 | REQ-20 | ACTIVE | [tests/test_metrics.py](../test_metrics.py)、[tests/test_submission.py](../test_submission.py) | TC-20；两文件独立合成测试 | 本地指标定义与提交边界已覆盖；不代表官方指标逐项一致、模型有效或端到端系统通过 |
 
+[P14 检测回归](../test_p14_detection.py) 作为 REQ-49 的补充证据，使用独立轨迹检查稳态、漂移、转弯和采样缺口。
+
+[P15 时间窗回归](../test_p15_time_windows.py) 作为 REQ-39 的补充证据，覆盖明确时分、两类跨日及时间策略的隔离。
+
+[P16 排序回归](../test_p16_strictfirst.py) 作为 REQ-39 的补充证据，覆盖严格候选的前十补位、已有严格集合和零分母。
+
+[P18 语义回归](../test_p18_semantics.py) 作为 REQ-39 的补充证据，覆盖累计去重、后序首段和明确重叠下限。
+
+[P31 断言图回归](../test_p31_task1_verify.py) 作为 REQ-58 的补充证据，覆盖混合区间进入断言图、证据一致性、唯一完全核验项及非零分拒判。四项本机通过。
+
+[P31 v3 解码回归](../test_p31_infer_v3.py) 覆盖 REQ-58 的检查点选择、原始时间定位、缺测和几何重拟合。五项本机通过，使用独立构造的头输出。
+
+REQ-58 的 Round 019 回归覆盖稀疏选窗、可桥接缺口与有效覆盖、规范名归并、空地未知及漏斗的缺标签语义。覆盖结果见 [Round 019](../../docs/p31_progress/round_019_20261209.md)，实际检查点复跑独立验收。
+
+REQ-58 的 [Round 020](../../docs/p31_progress/round_020_20261209.md) 回归覆盖跨尺度成员与缺口、方向及参照冲突、旧窗入口、交叉重叠的分配、合并 ID 禁止复用和匀速口径隔离。
+
+REQ-58 的 [Round 021](../../docs/p31_progress/round_021_20261209.md) 回归覆盖稀疏回退窗资格与置信、高度分区、题干高度轴作用域和连续转弯证据不足。
+
+REQ-58 的 [Round 022](../../docs/p31_progress/round_022_20261209.md) 回归覆盖全航迹回退单例、跨航段直接事件阻断、部分区间补洞、代表秩序和窗分留档校验。
+
+REQ-58 的全量试点验收覆盖题量参数、名单排序和题型分流、区域诊断对门槛的隔离，以及原有 20 题的完整证据回放一致性。
+
 ## 迁移与维护边界
 
 - 这是对已有工程的补建契约。既有实现和测试尚未全面带 @req 注释；本轮保持源码不变，后续修改对应文件时补齐，不能宣称注释覆盖完成。

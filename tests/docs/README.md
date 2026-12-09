@@ -34,12 +34,33 @@
 | [test_embedding_cache.py](../test_embedding_cache.py) | 已实现：向量缓存中断恢复、批次原子性、版本隔离和同键竞写测试。 |
 | [test_task2.py](../test_task2.py) | 已实现：合成发布包的任务二 CLI、逐题 Top-K、向量覆盖、区域模式和数据隔离。 |
 | [test_p1_facts.py](../test_p1_facts.py) | 独立合成的插值、断言、持续约束及事件正反例，覆盖缺测、边界和各运动阶段。 |
-| [test_p2_timeline.py](../test_p2_timeline.py) | 阶段窗、锚点、顺序、原因码及连续事件补充检测的正反例。 |
+| [test_p2_timeline.py](../test_p2_timeline.py) | 阶段窗、锚点、顺序、原因码、直线与往返证据、候选边界和缺口的正反例。 |
 | [test_p3_task1.py](../test_p3_task1.py) | 本地聊天协议、状态与超时、严格 JSON、并发上限、摘要顺序隔离和失败后断点续跑。 |
 | [test_p5_pipeline.py](../test_p5_pipeline.py) | 约束放宽顺序和时窗优先、候选编号校验、重排重试及兜底、任务一保留首份结果。 |
+| [test_p23_gateway.py](../test_p23_gateway.py) | 模拟忽略禁用思考的网关，核验解析、严格重试和共享告警。用慢响应测试截止时间和 300 行完整降级。 |
+| [test_p7_retrieval.py](../test_p7_retrieval.py) | 连续段、采样缺口、候选重排，以及 P11 低速巡航、长高度波动、跑道起点和原文锚点正反例。 |
+| [test_p12_near_miss.py](../test_p12_near_miss.py) | 同一事件链的穷举对照、跨界夹逼、丢失区间和三组单因素放宽范围。 |
+| [test_p13_regions.py](../test_p13_regions.py) | 无区内样本的穿越、极短停留、单采样缺口、起点已在区域和三种边界策略。 |
+| [test_p14_detection.py](../test_p14_detection.py) | 密集采样的稳高稳速、显式缺测和持续转弯前的巡航边界。 |
+| [test_p15_time_windows.py](../test_p15_time_windows.py) | 明确时分在不同策略下保持 UTC、自然时段的换日与起飞锚点、查询图其余部分保持一致。 |
+| [test_p16_strictfirst.py](../test_p16_strictfirst.py) | 第十名与逐题 top_k 的区别、严格候选补位与零命中分母。 |
+| [test_p17_raw_probe.py](../test_p17_raw_probe.py) | 模型负判可接受，实际秒窗与缺测不被自动修饰。 |
+| [test_p18_semantics.py](../test_p18_semantics.py) | 累计去重与切断、首个后序事件、包含转换的原重叠下限。 |
+| [test_p31_task1_verify.py](../test_p31_task1_verify.py) | 同一断言图的混合事件区间与观测区间，覆盖结果等价性、零分破并列与拒判。 |
+| [test_p31_infer_v3.py](../test_p31_infer_v3.py) | 区分新旧检查点形状，验证 v3 时间解码、缺测、原始弧段重拟合和未定位状态。 |
 | `fixtures` | 预留静态合成样本；现有测试主要在临时目录自建数据。 |
 | `docs/` | 本说明及 L1/L2；文档容器不继续创建 docs/docs。 |
 | `AGENTS.md` | 修改本目录前的阅读入口与变更规则。 |
+
+[Round 019](../../docs/p31_progress/round_019_20261209.md) 扩充 P31 回归，覆盖自适应窗口、缺口内断言、规范名、归并、空地未知和分阶段计数。
+
+[Round 020](../../docs/p31_progress/round_020_20261209.md) 扩充 P31 回归，覆盖最大事件归并、旧窗模式和顺序链重叠分配。
+
+[Round 021](../../docs/p31_progress/round_021_20261209.md) 扩充 P31 回归，覆盖稀疏回退、高度轴限定以及跑道形诊断。
+
+[Round 022](../../docs/p31_progress/round_022_20261209.md) 扩充 P31 回归，覆盖严格回退、阶段补洞、代表限额和逐窗分数回放。
+
+[Round 023](../../docs/p31_progress/round_023_20261209.md) 验证题量参数、P9 名单排序、区域观测与模型事件分流，以及原 C2 留档的 20 题证据逐项一致性。
 
 ## 现有代码入口索引
 

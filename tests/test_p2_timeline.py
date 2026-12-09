@@ -16,6 +16,7 @@ from p2_assertions import (
     _scope_for_phase, _sequence_groups, check_phase, check_sequence,
 )
 from p1_assertions import PHASE
+from p10_phases import observations, parse_sequence, verify_sequence
 
 
 def line(step=10, count=51, gap=False):
@@ -99,6 +100,37 @@ class CoverageRecoveryTests(unittest.TestCase):
         self.assertTrue(events["height_hold"])
         self.assertTrue(events["height_down"])
         self.assertLessEqual(events["height_hold"][-1].end, events["height_down"][0].start)
+
+
+class P10SequenceEvidenceTests(unittest.TestCase):
+    def test_reverse_requires_observed_order_and_keeps_missing_unknown(self):
+        track = line()
+        timeline = EventTimeline(track, {"height_up": (Span(10, 120),),
+                                         "height_down": (Span(200, 360),)})
+        self.assertEqual(verify_sequence(timeline, "下降→爬升", parse_sequence("下降→爬升"))["status"], "contradicted")
+        text = "平飞→爬升"
+        self.assertEqual(verify_sequence(timeline, text, parse_sequence(text))["status"], "unknown")
+        sparse = EventTimeline(line(gap=True), {"height_up": (Span(0, 80),), "height_down": (Span(300, 490),)})
+        self.assertEqual(verify_sequence(sparse, "下降→爬升", parse_sequence("下降→爬升"))["status"], "unknown")
+
+    def test_order_can_use_a_supported_alternative_boundary(self):
+        text = "爬升转换为平飞"
+        timeline = EventTimeline(line(), {"height_up": (Span(0, 100), Span(0, 160)),
+                                         "height_hold": (Span(100, 220),)})
+        groups = parse_sequence(text)
+        self.assertEqual(groups, [["height_up"], ["height_hold"]])
+        result = verify_sequence(timeline, text, groups)
+        self.assertEqual(result["status"], "supported")
+        self.assertEqual(result["actual"][0]["end"], 100)
+
+    def test_straight_geometry_and_return_are_separate_evidence(self):
+        track = TrackSeries(Sample(i * 10, min(i, 10) * 0.006 - max(i - 10, 0) * 0.006, 0, 900, 78)
+                            for i in range(21))
+        recovered = observations(track, {}, {}, 4.0)
+        self.assertEqual(recovered["straight_level"], [Span(0, 100), Span(100, 200)])
+        self.assertEqual(recovered["out_and_back"], [Span(0, 200)])
+        self.assertEqual(parse_sequence("直线飞行→往返巡航"), [["straight_level"], ["out_and_back"]])
+        self.assertFalse(observations(line(), {}, {}, 4.0)["out_and_back"])
 
 
 if __name__ == "__main__":

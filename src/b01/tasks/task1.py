@@ -86,7 +86,7 @@ def _code_hash():
     return _sha(_json({name: _digest_file(_SOURCE_ROOT / name) for name in files}).encode("utf-8"))
 
 
-def _write_atomic(path, content):
+def _write_atomic(path, content, *, mode=None):
     temporary = None
     try:
         with NamedTemporaryFile(mode="wb", prefix=".task1-", suffix=".tmp", dir=path.parent, delete=False) as fp:
@@ -94,6 +94,8 @@ def _write_atomic(path, content):
             fp.write(content)
             fp.flush()
             os.fsync(fp.fileno())
+        if mode is not None:
+            temporary.chmod(mode)
         temporary.replace(path)
     finally:
         if temporary is not None:
@@ -236,7 +238,7 @@ def _publish(output, records, specs, provenance, results, guarded):
 
 
 def run(stage_root, output_dir, client=None, *, stage="stage2", mock=False, concurrency=4,
-        timeout_s=30.0, max_attempts=3, max_new=None, phase_evidence=None, shuffle_options=False):
+        timeout_s=30.0, max_attempts=3, max_new=None, phase_evidence=None, shuffle_options=None):
     """Resume a local run. A full successful run publishes a task-one-only artifact."""
     started = monotonic()
     stage_root, output = Path(stage_root).resolve(), Path(output_dir).resolve()
@@ -244,6 +246,8 @@ def run(stage_root, output_dir, client=None, *, stage="stage2", mock=False, conc
         raise ValueError("task-one input and checkpoint output must use disjoint directories")
     if max_new is not None and (type(max_new) is not int or max_new < 1):
         raise ValueError("max-new must be a positive integer")
+    if shuffle_options is None:
+        shuffle_options = phase_evidence is not None
     if shuffle_options and phase_evidence is None:
         raise ValueError("option shuffling requires per-option phase evidence")
     if client is None:
@@ -320,7 +324,8 @@ def main(argv=None):
     parser.add_argument("--attempts", type=int, default=3)
     parser.add_argument("--max-new", type=int)
     parser.add_argument("--phase-evidence", type=Path, help="P2 output directory for per-option assertion prompts")
-    parser.add_argument("--shuffle-options", action="store_true", help="shuffle display letters with a stable per-question seed")
+    parser.add_argument("--shuffle-options", action=argparse.BooleanOptionalAction, default=None,
+                        help="shuffle display letters with phase evidence by default")
     args = parser.parse_args(argv)
     try:
         result = run(args.stage_root, args.output_dir, stage=args.stage, mock=args.mock,

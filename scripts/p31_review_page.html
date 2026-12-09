@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<style>
+:root { color-scheme: light; font: 16px/1.5 system-ui, 'Microsoft YaHei', sans-serif; color: #1d3034; background: #f3f5f2; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1180px, 100%); margin-inline: 0; position: relative; left: 50%; transform: translateX(-50%); padding: clamp(16px, 3vw, 36px); }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(25px, 4vw, 36px); letter-spacing: -.04em; }
+h2 { font-size: 18px; }
+.intro { margin-top: 6px; color: #3d5458; }
+.progress-head, .case-head { display: flex; gap: 8px 18px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.progress-head { margin: 22px 0 5px; font-weight: 650; }
+progress { display: block; width: 100%; height: 10px; border: 0; border-radius: 9px; overflow: hidden; accent-color: #166457; }
+progress::-webkit-progress-bar { background: #dbe4df; }
+progress::-webkit-progress-value { background: #166457; }
+.layout { display: flex; gap: 18px; align-items: flex-start; margin-top: 18px; }
+.panel { border: 1px solid #d7e0db; border-radius: 14px; background: #fff; padding: 16px; }
+.plots { flex: 1; min-width: 0; }
+.response { flex: 0 0 320px; }
+.case-head { margin-bottom: 12px; }
+.interval { display: inline-flex; gap: 7px; align-items: center; font-size: .875rem; color: #38544a; }
+.interval::before { content: ''; width: 12px; height: 12px; background: #d9eee5; border: 1px solid #679988; border-radius: 3px; }
+.height-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; padding-left: 4px; margin-bottom: 3px; }
+.band-key { color: #345b49; }
+.height-meta button { min-height: 28px; padding: 2px 8px; }
+canvas { display: block; width: 100%; height: 142px; }
+#height-chart { height: 280px; }
+canvas + canvas { margin-top: 6px; border-top: 1px solid #ebefed; }
+.choices { display: grid; gap: 7px; margin-top: 12px; }
+button, input, textarea { font: inherit; }
+button { cursor: pointer; min-height: 40px; padding: 6px 11px; background: #fff; color: #1e4240; border: 1px solid #b5c9c0; border-radius: 7px; }
+button:hover:enabled { background: #edf6f1; }
+button:disabled { opacity: .50; cursor: default; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #286bdd; outline-offset: 2px; }
+.choices button { text-align: left; }
+.choices button[aria-pressed="true"], .export { background: #166457; color: #fff; border-color: #166457; }
+.choices button[aria-pressed="true"]:hover, .export:hover:enabled { background: #104f45; }
+kbd { display: inline-block; min-width: 1.6em; margin-right: 6px; text-align: center; border: 1px solid currentColor; border-radius: 4px; font: inherit; font-size: .8em; }
+.field { display: grid; gap: 5px; margin-top: 10px; font-size: .875rem; font-weight: 650; }
+input, textarea { display: block; width: 100%; min-width: 0; padding: 7px; border: 1px solid #b5c9c0; border-radius: 6px; background: #fff; color: #1d3034; }
+textarea { resize: vertical; min-height: 65px; }
+.directions { display: flex; gap: 14px; border: 1px solid #d7e0db; border-radius: 7px; margin: 10px 0 0; padding: 5px 9px 8px; font-size: .875rem; }
+.directions[hidden] { display: none; }
+.directions legend { padding-inline: 3px; font-weight: 650; }
+.directions label { display: flex; align-items: center; gap: 4px; }
+.directions input { width: 1rem; margin: 0; accent-color: #166457; }
+.bounds { display: flex; gap: 8px; }
+.bounds[hidden] { display: none; }
+.bounds label { flex: 1; min-width: 0; }
+.hint { font-size: .825rem; color: #485f62; }
+.error { color: #a62e21; }
+.nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.export { width: 100%; margin-top: 10px; }
+#export-status { margin-top: 6px; }
+@media (max-width: 780px) {
+  .layout { display: block; }
+  .response { margin-top: 12px; }
+  .panel { padding: 12px; }
+  #height-chart { height: 225px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>@@TITLE@@</h1>
+    <p class="intro">只依据阴影区间内的高度曲线判断，垂直率和地速供查看。证据不足时选 5。</p>
+    <div class="progress-head"><span id="progress-text"></span><span id="save-state" class="hint" role="status"></span></div>
+    <progress id="progress" value="0" aria-label="已标进度"></progress>
+  </header>
+  <div class="layout">
+    <section class="panel plots" aria-label="航迹图">
+      <div class="case-head"><h2 id="case-title" aria-live="polite"></h2><span id="judge-range" class="interval"></span></div>
+      <div class="height-meta hint">
+        <span id="height-summary"></span><span class="band-key" id="band-key">±50 m 判定带（以阴影内首点为准）</span>
+        <button id="height-scale" type="button" hidden>查看完整高度范围</button>
+      </div>
+      <canvas id="height-chart" role="img" aria-label="高度-时间曲线，米" aria-describedby="height-summary band-key"></canvas>
+      <canvas id="rate-chart" role="img" aria-label="垂直率-时间曲线，米每秒"></canvas>
+      <canvas id="speed-chart" role="img" aria-label="地速-时间曲线，米每秒"></canvas>
+    </section>
+    <section class="panel response" aria-labelledby="answer-title">
+      <h2 id="answer-title">复核标注</h2>
+      <div class="choices" role="group" aria-label="高度判断">
+        <button type="button" data-label="hold" aria-keyshortcuts="1"><kbd>1</kbd>高度保持</button>
+        <button type="button" data-label="oscillate" aria-keyshortcuts="2"><kbd>2</kbd>高度反复升降</button>
+        <button type="button" data-label="stepped" aria-keyshortcuts="3"><kbd>3</kbd>阶梯升降</button>
+        <button type="button" data-label="monotonic" aria-keyshortcuts="4"><kbd>4</kbd>单向升降</button>
+        <button type="button" data-label="unknown" aria-keyshortcuts="5"><kbd>5</kbd>看不清（证据不足）</button>
+      </div>
+      <fieldset id="directions" class="directions" hidden>
+        <legend>方向（必选）</legend>
+        <label><input type="radio" name="direction" value="up">上升</label>
+        <label><input type="radio" name="direction" value="down">下降</label>
+      </fieldset>
+      <div id="bounds" class="bounds" hidden>
+        <label class="field">事件起点（可选）<input id="start" type="number" step="any" aria-describedby="bounds-status"></label>
+        <label class="field">事件终点（可选）<input id="end" type="number" step="any" aria-describedby="bounds-status"></label>
+      </div>
+      <p id="bounds-status" class="hint error" role="status" hidden></p>
+      <label class="field">备注（可选）<textarea id="notes" rows="2"></textarea></label>
+      <nav class="nav" aria-label="题目导航">
+        <button id="prev" type="button">上一题</button>
+        <button id="next" type="button">下一题</button>
+        <button id="first-open" type="button">第一个未标</button>
+      </nav>
+      <label class="field">标注人<input id="annotator" type="text" spellcheck="false" maxlength="64"></label>
+      <button id="export" class="export" type="button">导出 JSONL</button>
+      <p id="export-status" class="hint" role="status"></p>
+    </section>
+  </div>
+</main>
+<script>const CASES = @@CASES@@;</script>
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+const labels = ['hold', 'oscillate', 'stepped', 'monotonic', 'unknown'];
+const directionalLabels = new Set(['stepped', 'monotonic']);
+const timedLabels = new Set(['oscillate', 'stepped']);
+const labelButtons = [...document.querySelectorAll('[data-label]')];
+const directionInputs = [...document.querySelectorAll('[name="direction"]')];
+const storageKey = @@STORAGE_KEY@@;
+const reviewVersion = @@VERSION@@;
+const startInput = $('start');
+const endInput = $('end');
+const boundaryFields = [[startInput, 'event_start_s'], [endInput, 'event_end_s']];
+const notesInput = $('notes');
+const annotatorInput = $('annotator');
+const plotElements = ['height-chart', 'rate-chart', 'speed-chart'].map($);
+const number = new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 2, useGrouping: false});
+const heightNumber = new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 1, useGrouping: false});
+let current = 0;
+let annotator = '';
+let answers = Object.create(null);
+let fullHeightRange = false;
+
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved?.version === reviewVersion) {
+    current = Number.isInteger(saved.current) && saved.current >= 0 && saved.current < CASES.length ? saved.current : 0;
+    annotator = typeof saved.annotator === 'string' ? saved.annotator : '';
+    for (const item of CASES) {
+      const previous = saved.answers?.[item.case_id];
+      if (previous && typeof previous === 'object') answers[item.case_id] = previous;
+    }
+  }
+} catch {
+  $('save-state').textContent = '无法读取已保存的进度。';
+}
+
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({version: reviewVersion, current, annotator, answers}));
+    $('save-state').textContent = '进度已保存在此浏览器';
+  } catch {
+    $('save-state').textContent = '浏览器无法保存进度，关闭页面前请完成并导出。';
+  }
+}
+
+function answer() {
+  const id = CASES[current].case_id;
+  return answers[id] ?? (answers[id] = {});
+}
+
+function isLabeled(item) {
+  const row = answers[item.case_id];
+  return labels.includes(row?.label) && !missingDirection(row) && !boundsError(item, row);
+}
+
+function missingDirection(row) {
+  return directionalLabels.has(row?.label) && !['up', 'down'].includes(row.direction);
+}
+
+function boundsError(item, row) {
+  if (!timedLabels.has(row?.label)) return '';
+  const limits = [row.event_start_s, row.event_end_s].filter(value => value !== undefined);
+  if (limits.some(value => !Number.isFinite(value) || value < item.judge_start_s || value > item.judge_end_s)) {
+    return '事件起止必须位于阴影区间内。';
+  }
+  if (limits.length === 2 && limits[0] >= limits[1]) return '事件起点必须早于终点。';
+  return '';
+}
+
+function updateProgress() {
+  const labeled = CASES.filter(isLabeled).length;
+  $('progress').value = labeled;
+  $('progress-text').textContent = `已标 ${labeled} / ${CASES.length}`;
+  $('first-open').disabled = labeled === CASES.length;
+}
+
+function updateBounds() {
+  const item = CASES[current];
+  const problem = startInput.validity.badInput || endInput.validity.badInput ? '请输入有效秒数。' : boundsError(item, answer());
+  $('bounds-status').textContent = problem;
+  $('bounds-status').hidden = !problem;
+}
+
+function renderCase() {
+  const item = CASES[current];
+  const row = answer();
+  $('case-title').textContent = `${item.case_id} · 第 ${current + 1} / ${CASES.length} 题`;
+  $('judge-range').textContent = `判定 ${number.format(item.judge_start_s)}–${number.format(item.judge_end_s)} s（180 s）`;
+  for (const button of labelButtons) button.setAttribute('aria-pressed', button.dataset.label === row.label);
+  $('directions').hidden = !directionalLabels.has(row.label);
+  for (const input of directionInputs) input.checked = input.value === row.direction;
+  $('bounds').hidden = !timedLabels.has(row.label);
+  for (const [input, key] of boundaryFields) {
+    input.min = item.judge_start_s;
+    input.max = item.judge_end_s;
+    input.value = row[key] ?? '';
+  }
+  notesInput.value = row.notes ?? '';
+  $('prev').disabled = current === 0;
+  $('next').disabled = current === CASES.length - 1;
+  updateBounds();
+  updateProgress();
+  drawCharts();
+}
+
+function go(index) {
+  current = index;
+  fullHeightRange = false;
+  save();
+  renderCase();
+}
+
+function setLabel(label) {
+  const row = answer();
+  if (row.label !== label) delete row.direction;
+  row.label = label;
+  if (!timedLabels.has(label)) {
+    for (const [, key] of boundaryFields) delete row[key];
+  }
+  save();
+  renderCase();
+}
+
+// A break shows where a measured channel has no point or a long observation gap.
+const maxPlotGapS = 15;
+const minHeightSpanM = 200;
+const heightBandM = 50;
+
+function heightLimits(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const min = sorted[0] ?? 0;
+  const max = sorted.at(-1) ?? 0;
+  const median = sorted.length ? (sorted[Math.floor((sorted.length - 1) / 2)] + sorted[Math.floor(sorted.length / 2)]) / 2 : 0;
+  const narrow = max - min < minHeightSpanM;
+  const reduced = [median - minHeightSpanM / 2, median + minHeightSpanM / 2];
+  const clipped = narrow && (min < reduced[0] || max > reduced[1]);
+  if (narrow && !fullHeightRange) return {low: reduced[0], high: reduced[1], clipped};
+  const center = (min + max) / 2;
+  const halfSpan = Math.max(minHeightSpanM / 2, (max - min) * .58);
+  return {low: center - halfSpan, high: center + halfSpan, clipped};
+}
+
+function drawCharts() {
+  const item = CASES[current];
+  const height = item.points.map(([t, alt]) => [t, alt]);
+  const speed = item.points.map(([t, , gs]) => [t, gs]);
+  const rate = height.slice(1).map(([t, alt], i) => {
+    const [prevT, prevAlt] = height[i];
+    const dt = t - prevT;
+    const value = Number.isFinite(alt) && Number.isFinite(prevAlt) && dt > 0 && dt <= maxPlotGapS ? (alt - prevAlt) / dt : null;
+    return [(t + prevT) / 2, value];
+  });
+  drawPlot(plotElements[0], height, '高度 (m)', '#17675a', item, 2.2);
+  drawPlot(plotElements[1], rate, '垂直率 (m/s)', '#6462a0', item, 1.5);
+  drawPlot(plotElements[2], speed, '地速 (m/s)', '#956226', item, 1.5);
+}
+
+function drawPlot(canvas, series, title, color, item, lineWidth) {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  if (!width || !height) return;
+  const scale = window.devicePixelRatio || 1;
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(scale, scale);
+
+  const left = 58, right = width - 22, top = 24, bottom = height - 37;
+  const tMin = item.judge_start_s - 60;
+  const tMax = item.judge_end_s + 60;
+  const points = series.filter(([t]) => t >= tMin && t <= tMax);
+  const values = points.map(([, value]) => value).filter(Number.isFinite);
+  const min = values.length ? Math.min(...values) : 0;
+  const max = values.length ? Math.max(...values) : 0;
+  const padding = Math.max((max - min) * .08, .05);
+  const isHeight = canvas === plotElements[0];
+  const {low, high, clipped} = isHeight ? heightLimits(values) : {low: min - padding, high: max + padding};
+  const judgedHeights = isHeight ? points.filter(([t, altitude]) =>
+    t >= item.judge_start_s && t <= item.judge_end_s && Number.isFinite(altitude)).map(([, altitude]) => altitude) : [];
+  const firstHeight = judgedHeights[0];
+  if (isHeight) {
+    const delta = judgedHeights.length >= 2 ? heightNumber.format(judgedHeights.at(-1) - firstHeight) + ' m' : '—';
+    $('height-summary').textContent = `纵轴跨度 ${heightNumber.format(high - low)} m / 净变化 Δ=${delta}`;
+    $('band-key').hidden = firstHeight === undefined;
+    $('height-scale').hidden = !clipped;
+    $('height-scale').textContent = fullHeightRange ? '恢复中位数视图' : '查看完整高度范围';
+  }
+  const x = t => left + (t - tMin) * (right - left) / (tMax - tMin);
+  const y = v => bottom - (v - low) * (bottom - top) / (high - low);
+
+  ctx.fillStyle = '#d9eee5';
+  ctx.fillRect(x(item.judge_start_s), top, x(item.judge_end_s) - x(item.judge_start_s), bottom - top);
+  if (firstHeight !== undefined) {
+    const bandTop = Math.max(top, y(firstHeight + heightBandM));
+    const bandBottom = Math.min(bottom, y(firstHeight - heightBandM));
+    if (bandTop < bandBottom) {
+      const x0 = x(item.judge_start_s), x1 = x(item.judge_end_s);
+      ctx.fillStyle = '#b5d7c3';
+      ctx.fillRect(x0, bandTop, x1 - x0, bandBottom - bandTop);
+      ctx.setLineDash([6, 3]);
+      ctx.strokeStyle = '#56836b';
+      ctx.beginPath();
+      for (const by of [bandTop, bandBottom]) {
+        ctx.moveTo(x0, by);
+        ctx.lineTo(x1, by);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+  ctx.font = '11px system-ui';
+  ctx.fillStyle = '#45595d';
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.strokeStyle = '#dce5e1';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const value = low + (high - low) * i / 4;
+    const py = y(value);
+    ctx.beginPath();
+    ctx.moveTo(left, py);
+    ctx.lineTo(right, py);
+    ctx.stroke();
+    if (values.length) ctx.fillText(number.format(value), left - 7, py);
+  }
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  const steps = width < 400 ? 3 : 5;
+  for (let i = 0; i <= steps; i++) {
+    const t = tMin + (tMax - tMin) * i / steps;
+    ctx.fillText(number.format(t), x(t), bottom + 5);
+  }
+  ctx.fillText('相对时间 (s)', (left + right) / 2, bottom + 21);
+  ctx.textAlign = 'left';
+  ctx.font = '600 13px system-ui';
+  ctx.fillText(title, left, 4);
+
+  if (!values.length) {
+    ctx.fillText('无观测值', left + 8, top + 6);
+    return;
+  }
+  ctx.strokeStyle = '#679988';
+  ctx.setLineDash([3, 3]);
+  for (const t of [item.judge_start_s, item.judge_end_s]) {
+    ctx.beginPath();
+    ctx.moveTo(x(t), top);
+    ctx.lineTo(x(t), bottom);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(left, top, right - left, bottom - top);
+  ctx.clip();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = lineWidth;
+  ctx.beginPath();
+  let previousT = null;
+  for (const [t, value] of points) {
+    if (!Number.isFinite(value)) {
+      previousT = null;
+      continue;
+    }
+    if (previousT === null || t - previousT > maxPlotGapS) ctx.moveTo(x(t), y(value));
+    else ctx.lineTo(x(t), y(value));
+    previousT = t;
+  }
+  ctx.stroke();
+  for (const [t, value] of points) {
+    if (Number.isFinite(value)) ctx.fillRect(x(t) - 1, y(value) - 1, 2, 2);
+  }
+  ctx.restore();
+}
+
+for (const button of labelButtons) button.addEventListener('click', () => setLabel(button.dataset.label));
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing || event.target.matches?.('input, textarea')) return;
+  if (/^[1-5]$/.test(event.key)) {
+    event.preventDefault();
+    setLabel(labels[Number(event.key) - 1]);
+  }
+});
+for (const input of directionInputs) input.addEventListener('change', () => {
+  if (input.checked) answer().direction = input.value;
+  updateProgress();
+  save();
+});
+for (const [input, key] of boundaryFields) {
+  input.addEventListener('input', () => {
+    if (input.value === '') delete answer()[key];
+    else answer()[key] = input.valueAsNumber;
+    updateBounds();
+    updateProgress();
+    save();
+  });
+}
+notesInput.addEventListener('input', () => {
+  answer().notes = notesInput.value;
+  save();
+});
+annotatorInput.addEventListener('input', () => {
+  annotator = annotatorInput.value;
+  save();
+});
+$('prev').addEventListener('click', () => go(current - 1));
+$('next').addEventListener('click', () => go(current + 1));
+$('first-open').addEventListener('click', () => go(CASES.findIndex(item => !isLabeled(item))));
+$('height-scale').addEventListener('click', () => {
+  fullHeightRange = !fullHeightRange;
+  drawCharts();
+});
+$('export').addEventListener('click', () => {
+  const status = $('export-status');
+  const missing = CASES.findIndex(item => !isLabeled(item));
+  const fileName = annotator.trim().replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').replace(/[. ]+$/, '');
+  if (startInput.validity.badInput || endInput.validity.badInput) {
+    status.textContent = '请先修正当前题的事件起止。';
+    return;
+  }
+  if (missing !== -1) {
+    go(missing);
+    const item = CASES[missing];
+    const detail = boundsError(item, answer()) || (missingDirection(answer()) ? '请选择上升或下降。' : '请选择标签。');
+    status.textContent = `${item.case_id}：${detail}`;
+    return;
+  }
+  if (!fileName) {
+    status.textContent = '请输入标注人。';
+    annotatorInput.focus();
+    return;
+  }
+  const lines = CASES.map(({case_id}) => {
+    const {label, direction, event_start_s, event_end_s, notes} = answers[case_id];
+    return JSON.stringify({case_id, label, direction, event_start_s, event_end_s, notes});
+  });
+  const url = URL.createObjectURL(new Blob([lines.join('\n') + '\n'], {type: 'application/x-ndjson'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `review_result_${fileName}.jsonl`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status.textContent = `已发起下载 ${link.download}`;
+});
+
+$('progress').max = CASES.length;
+annotatorInput.value = annotator;
+if (!$('save-state').textContent) save();
+renderCase();
+new ResizeObserver(drawCharts).observe(plotElements[0]);
+</script>
+</body>
+</html>

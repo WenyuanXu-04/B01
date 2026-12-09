@@ -34,6 +34,7 @@
 | `raw/stage2/task2` | 同类检索文件；不能与 stage1 同号航迹混为一条。 |
 | `processed` | 占位：未来可再生成的派生表示。 |
 | `splits` | 占位：未来合法训练/验证划分；不能将测试数据直接改成训练集。 |
+| `external/globe_history` | P30 外部公开归档切片（adsb.lol，ODbL 1.0）：单日 `.aa`/`.ab` 原始 tar 与抽样前缀；被 `.gitignore` 忽略，不入库、不分发。 |
 | `docs/` | 本说明及 L1/L2；文档容器不继续创建 docs/docs。 |
 | `AGENTS.md` | 修改本目录前的阅读入口与变更规则。 |
 

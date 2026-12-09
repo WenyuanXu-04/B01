@@ -118,21 +118,21 @@ def check_phase(timeline, label, claim, scope=None, *, mode="presence", visits=N
                   actual=[event.as_dict() for event in candidates], **options)
 
 
-def _sequence_groups(text):
+def _sequence_groups(text, labels=PHASES, *, order=ORDER):
     named = [m for m in PHASE.finditer(text) if not NEGATION.search(text[:m.start()][-10:])]
     if len(named) < 2:
         return None
     if len(named) == 3 and "位于" in text and "之后" in text and "之前" in text:
-        return [[PHASES[named[i][0]]] for i in (1, 0, 2)]
+        return [[labels[named[i][0]]] for i in (1, 0, 2)]
     if len(named) == 3 and "前一阶段" in text and "后一阶段" in text:
-        return [[PHASES[named[i][0]]] for i in (1, 0, 2)]
-    groups = [[PHASES[named[0][0]]]]
+        return [[labels[named[i][0]]] for i in (1, 0, 2)]
+    groups = [[labels[named[0][0]]]]
     for a, b in zip(named, named[1:]):
         between = text[a.end():b.start()]
-        if ORDER.search(between) or "后" in between and "先" in text[:a.start()+1]:
-            groups.append([PHASES[b[0]]])
+        if order.search(between) or "后" in between and "先" in text[:a.start()+1]:
+            groups.append([labels[b[0]]])
         else:
-            groups[-1].append(PHASES[b[0]])
+            groups[-1].append(labels[b[0]])
     return groups if len(groups) > 1 else None
 
 
@@ -279,10 +279,18 @@ def _phase_regions_and_boundaries(question, clause, match, visits, stem_areas, s
     return region_spans, scope, mode
 
 
-def evaluate(question, p1_row, tolerance):
+def evaluate(question, p1_row, tolerance, *, phase_policy=None):
     track = TrackSeries.from_trajectory(question.trajectory)
     base = detect_events(track)
-    timeline = EventTimeline(track, base, recover_events(track, base, tolerance["height"]["abs"]))
+    resolution = tolerance["height"]["abs"]
+    additions = recover_events(track, base, resolution)
+    labels, parse_sequence, verify_sequence = PHASES, _sequence_groups, check_sequence
+    if phase_policy is not None:
+        additions = phase_policy.observations(track, base, additions, resolution)
+        labels = phase_policy.labels
+        parse_sequence = phase_policy.parse_sequence
+        verify_sequence = phase_policy.verify_sequence
+    timeline = EventTimeline(track, base, additions)
     stem, options = split_options(question.instruction)
     visits = _regions(question, track) if p1_row["kind"] == "region_rule" else {}
     stem_areas = list(dict.fromkeys(area_ids(stem.partition("[题目内容]")[2] or stem)))
@@ -315,21 +323,21 @@ def evaluate(question, p1_row, tolerance):
                     prefix = clause[:match.start()].rstrip()
                     negative = bool(NEGATION.search(prefix[-10:]))
                     exclusive = bool(re.search(r"仅(?:经历|含有|包含)?|全程", prefix[-12:]))
-                    records.append(check_phase(timeline, PHASES[match[0]], match[0], scope,
+                    records.append(check_phase(timeline, labels[match[0]], match[0], scope,
                         mode=mode, visits=region_spans, tolerance_s=tolerance["duration"]["abs"],
                         negative=negative, exclusive=exclusive))
-                if groups := _sequence_groups(clause):
+                if groups := parse_sequence(clause):
                     refs = list(dict.fromkeys(area_ids(clause))) or stem_areas
                     local = None
                     if p1_row["kind"] == "region_rule":
                         local = visits.get(refs[0], ()) if len(refs) == 1 else ()
                         if (ordinal := _ordinal(clause)) is not None and ordinal > 0:
                             local = local[ordinal-1:ordinal]
-                    records.append(check_sequence(timeline, clause, groups, local))
+                    records.append(verify_sequence(timeline, clause, groups, local))
                 if anchors:
                     previous = anchors[-1].span
-            if p1_row["kind"] == "segment" and len(clauses) > 1 and (groups := _sequence_groups(text)):
-                records.append(check_sequence(timeline, text, groups))
+            if p1_row["kind"] == "segment" and len(clauses) > 1 and (groups := parse_sequence(text)):
+                records.append(verify_sequence(timeline, text, groups))
         if not records:
             records.append(encode("unresolved_clause", text, "unknown", reason=NO_TIME_ANCHOR))
         out.append({"option": old["option"], "assertions": records})

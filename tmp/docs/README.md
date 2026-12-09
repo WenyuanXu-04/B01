@@ -29,6 +29,8 @@
 | `spacetime_deploy` | 时空工具部署暂存。 |
 | `embedding_deploy` | 模型最小运行的传输包和离线小包。 |
 | `pdfs` | 赛题 PDF 的中间渲染图，用于视觉核对。 |
+| `p26_readonly/` | P31 外窗对照的冻结代码解包，运行前后按 ZIP 逐文件校验。 |
+| `p31_p26_external_selftest/` | 外窗对照的复算脚本与隔离重放结果。 |
 | `documentation_audit` | 本轮文档生成与链接/覆盖/源文件不变检查材料。 |
 | `tmp/ssh_known_hosts`（本地忽略产物，存在时） | 工具连接的主机公钥记录；不是私钥，不应把账户凭据写进来。 |
 | `docs/` | 本说明及 L1/L2；文档容器不继续创建 docs/docs。 |

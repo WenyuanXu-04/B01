@@ -110,6 +110,39 @@ class ChatTests(unittest.TestCase):
                 self.assertNotIn("test-key", json.dumps(error.diagnostic()))
                 self.assertNotIn("private-digest", json.dumps(error.diagnostic()))
 
+    def test_gateway_retry_removes_only_a_rejected_template_field(self):
+        for status, body in (
+            (400, {"error": {"param": "chat_template_kwargs", "message": "Unrecognized request argument"}}),
+            (422, {"detail": [{"loc": ["body", "chat_template_kwargs"], "msg": "Extra inputs are not permitted"}]}),
+        ):
+            with self.subTest(status=status), mock_http([(status, {}, body, 0), (200, {}, model_response(), 0)]) as (url, calls):
+                client = ChatClient(LLMConfig("Qwen3-8B-AWQ", url, max_attempts=1))
+                with self.assertLogs("b01.models.llm_client", level="WARNING") as log:
+                    decision = client.complete("digest")
+                original, repaired = (call[2] for call in calls)
+                self.assertEqual(original.pop("chat_template_kwargs"), {"enable_thinking": False})
+                self.assertEqual(repaired, original)
+                self.assertEqual((decision.choice, decision.attempts, client.stats()["retries"]), ("B", 2, 1))
+                self.assertIn("retrying once without it", "\n".join(log.output))
+
+        refused = {"error": {"message": "Extra field chat_template_kwargs is not permitted"}}
+        with mock_http([(422, {}, refused, 0)] * 2) as (url, calls):
+            client = ChatClient(LLMConfig("Qwen3-8B-AWQ", url))
+            with self.assertLogs("b01.models.llm_client", level="WARNING"), self.assertRaises(ModelRequestError) as failure:
+                client.complete("digest")
+            self.assertEqual((failure.exception.attempts, len(calls)), (2, 2))
+            self.assertNotIn("chat_template_kwargs", calls[-1][2])
+
+        other = {"error": {"message": "Invalid response_format, received chat_template_kwargs and test-key"}}
+        with mock_http([(400, {}, other, 0)]) as (url, calls):
+            client = ChatClient(LLMConfig("Qwen3-8B-AWQ", url, "test-key"))
+            with self.assertLogs("b01.models.llm_client", level="ERROR") as log, self.assertRaises(ModelRequestError) as failure:
+                client.complete("digest")
+            self.assertEqual((failure.exception.category, failure.exception.attempts, len(calls)), ("request_rejected", 1, 1))
+            self.assertIn("Invalid response_format", failure.exception.diagnostic()["response_body"])
+            self.assertNotIn("test-key", "\n".join(log.output))
+            self.assertIn("Invalid response_format", "\n".join(log.output))
+
     def test_timeout_and_configuration(self):
         with mock_http([(200, {}, model_response(), 0.10)]) as (url, _):
             client = ChatClient(LLMConfig("m", url, timeout_s=0.025, max_attempts=1))
@@ -133,8 +166,9 @@ class ChatTests(unittest.TestCase):
         with_think = model_response()
         message = with_think["choices"][0]["message"]
         message["content"] = "<think></think>" + message["content"]
-        with self.assertRaises(ModelRequestError):
-            ChatClient(config, transport=lambda _: with_think).complete("digest")
+        with self.assertLogs("b01.models.llm_client", "WARNING"):
+            decision = ChatClient(config, transport=lambda _: with_think).complete("digest")
+        self.assertEqual((decision.choice, decision.attempts), ("B", 1))
 
     def test_client_caps_requests_across_independent_callers(self):
         def slow(_):
@@ -222,13 +256,15 @@ class DigestAndCheckpointTests(unittest.TestCase):
                 return model_response("A", "引用 A1 的 1100 米。")
 
             config = LLMConfig(MOCK_MODEL, "http://mock.invalid/v1")
-            result = run(root, out, ChatClient(config, transport=model), mock=True, phase_evidence=evidence)
+            result = run(root, out, ChatClient(config, transport=model), mock=True, phase_evidence=evidence,
+                         shuffle_options=False)
             self.assertEqual(result["policy"]["phase_evidence_sha256"], sha256(assertions.read_bytes()).hexdigest())
             choice = json.loads(Path(result["submission"]).read_text(encoding="utf-8"))["结果"]
             self.assertEqual(choice, "A")
             assertions.write_text(" " + raw, encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "checkpoint identity changed"):
-                run(root, out, ChatClient(config, transport=model), mock=True, phase_evidence=evidence)
+                run(root, out, ChatClient(config, transport=model), mock=True, phase_evidence=evidence,
+                    shuffle_options=False)
 
     def test_local_mock_resume_does_not_read_environment_or_open_network(self):
         with tempfile.TemporaryDirectory() as temp:
