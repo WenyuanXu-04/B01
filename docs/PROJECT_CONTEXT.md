@@ -2003,6 +2003,20 @@ WSL 能从 Windows 目录同步项目代码、配置和文档，避免上传本�
 
 **下一步待办** ① 队友按 `HANDOVER.md` 以 83 题为评估集继续修复（顺序链、定高/匀速、跑道形/八字、区域绑定）；② 本轮 A 榜探针结果回来后，Δ<+0.60 即回滚 p26；③ 若需要 DSH 直接推 GitHub，请提供 token 或允许安装 MinGit。
 
+### 2026-12-09 16:17:28 P31 代码与交接已推送到私有 GitHub 仓库
+
+**具体改动** 安装便携 MinGit 2.47.1 到 `E:\tools\MinGit`；在仓库根创建本地提交 **99bcb48**（161 文件、+29,215/−169 行），包含 `docs/`（P31 交接、技术方案、progress 000–023）、`scripts/`（全部 p31_* 与 p7–p30 脚本）、`tests/`、`src/` 变更、`p31_evidence/`（v1/v2/v3 训练摘要、20/83 题逐题证据、A 榜结果包与代码包、8 题覆盖证据）与 `PUSH_TO_GITHUB.md`。通过 API 在 `Zhongyang-Qing` 账号下创建**私有**仓库 `B01-p31`（`private=true`），并 `git push mine main` 成功。
+
+**预期结果** 队友从私有仓库拉取即可继续推进，不再依赖本机文件。
+
+**实际结果与验证** `git ls-remote mine main` 返回 `99bcb48…`；GitHub API 确认 `Zhongyang-Qing/B01-p31` 为 private、默认分支 main、HEAD=99bcb48。原团队仓库 `WenyuanXu-04/B01` 仍无推送权限（`permissions.push=false`，403），未强推。检查提交内容：p26 代码包 `.env` 的 `LLM_API_KEY` 为空，docs 中仅有占位符，无密钥泄露。
+
+**是否符合预期** 是：方案 B（推到本人账号）完成；队友需要被邀请为协作者后才能访问私有仓库。
+
+**缺陷或限制** 私有仓库需要 owner 在 Settings → Collaborators 邀请队友；本地 `origin` 仍指向 `WenyuanXu-04/B01`（无权限），后续推送用 `mine`；本机 MinGit 未加入系统 PATH，重开终端需重新设置。
+
+**下一步待办** ① 用户在 `Zhongyang-Qing/B01-p31` 邀请队友（Write 权限）；② A 榜提交两个包；③ 队友按 HANDOVER 继续 83 题修复与重训。
+
 ### 2026-12-08 11:01:55 P31 实验 B 30 窗复核页
 
 **具体改动** 新增 [离线页面生成器](../scripts/p31_build_review_page.py) 与模板，从 30 窗子集生成 `outputs/p31_20261208/review_pack/b30/index.html`，存储键为 `b01-p31-review-b30-v1`。校验器读取页面题数，B 版复用主目录的校验器与打包器。对应 `@req REQ-55`。
