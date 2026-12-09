@@ -2017,6 +2017,20 @@ WSL 能从 Windows 目录同步项目代码、配置和文档，避免上传本�
 
 **下一步待办** ① 用户在 `Zhongyang-Qing/B01-p31` 邀请队友（Write 权限）；② A 榜提交两个包；③ 队友按 HANDOVER 继续 83 题修复与重训。
 
+### 2026-12-09 16:30:25 P31 交接已推送到队友仓库的新分支
+
+**具体改动** 接受 `WenyuanXu-04` 的协作者邀请（invitation id 350319422），`permissions.push` 变为 true；把本地分支 **`p31-handover-20261209`**（HEAD 952b9d5）推送到 `WenyuanXu-04/B01`，仅新增分支，未推送、未覆盖 `main`。
+
+**预期结果** 队友在原仓库的新分支上直接拉取 P31 全部工作，`main` 保持不变。
+
+**实际结果与验证** `git ls-remote` 显示 `main` 仍为 `b0348d2`（队友的“建立 B01 工程版本记录…”），新分支 `p31-handover-20261209` 为 `952b9d5`；GitHub API 确认分支存在、commit 为 `952b9d5`，PR 链接 `https://github.com/WenyuanXu-04/B01/pull/new/p31-handover-20261209`。
+
+**是否符合预期** 是：新分支上传成功，原 `main` 未改动。
+
+**缺陷或限制** 分支尚未合并到 `main`，需要队友评审后自行合并；私有仓库 `Zhongyang-Qing/B01-p31` 与团队仓库分支内容一致，可作备份。
+
+**下一步待办** ① 队友在 PR 中评审并合并 `p31-handover-20261209`；② A 榜两个包提交并回报分数；③ 按 HANDOVER 继续 83 题修复与重训。
+
 ### 2026-12-08 11:01:55 P31 实验 B 30 窗复核页
 
 **具体改动** 新增 [离线页面生成器](../scripts/p31_build_review_page.py) 与模板，从 30 窗子集生成 `outputs/p31_20261208/review_pack/b30/index.html`，存储键为 `b01-p31-review-b30-v1`。校验器读取页面题数，B 版复用主目录的校验器与打包器。对应 `@req REQ-55`。
